@@ -1,0 +1,3948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>可视化电子原型交互测试 · 预实验探针</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --blue: #2b6cb0;
+      --blue-soft: #ebf4ff;
+      --green: #1e8449;
+      --green-soft: #e8f8ef;
+      --amber: #c05621;
+      --amber-soft: #fef3e2;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --purple: #6b46c1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #d7e1ec;
+      --radius: 12px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      --topbar-h: 50px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* ==================== 顶部状态栏 ==================== */
+    .topbar {
+      height: var(--topbar-h);
+      background: linear-gradient(90deg, #1b365d 0%, #2b548c 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.14);
+      flex-shrink: 0;
+      z-index: 40;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+      flex-shrink: 0;
+    }
+    .topbar-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .version-badge {
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .topbar-center {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 12px;
+      min-width: 0;
+    }
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+    }
+    .step-chip {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.78);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .step-chip.active {
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .step-chip.done {
+      background: rgba(74, 222, 128, 0.28);
+      color: #dcfce7;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.24);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .timer-stage-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* ==================== 单页无滚动视口容器 ==================== */
+    .page {
+      display: none;
+      width: 100%;
+      height: calc(100vh - var(--topbar-h));
+      padding: 12px 16px;
+      overflow: hidden;
+    }
+    .page.active {
+      display: flex;
+      flex-direction: column;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+    }
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 4px;
+    }
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ==================== 通用按钮 ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #1e5694; }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #166c3b; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: var(--blue-soft); border-color: var(--blue); }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; border-radius: 8px; }
+
+    /* ==================== 页面 0：主试开测配置（单屏紧凑） ==================== */
+    .setup-card {
+      width: 100%;
+      max-width: 1400px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .setup-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.08fr 1.15fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .group-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 6px 0 10px;
+    }
+    .group-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.14s;
+    }
+    .group-card:hover { border-color: var(--blue); background: #fafcff; }
+    .group-card.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 2px rgba(43, 108, 176, 0.14);
+    }
+    .group-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .group-card-head > span:first-child { white-space: nowrap; flex-shrink: 0; }
+    .group-card-flow { font-size: 11.5px; color: var(--text); line-height: 1.45; }
+    .tag-a { color: var(--amber); font-weight: 700; }
+    .tag-b { color: var(--green); font-weight: 700; }
+
+    .prior-q {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      background: #fbfdff;
+    }
+    .prior-q-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+    .radio-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .radio-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s;
+    }
+    .radio-pill.selected {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .setup-footer {
+      flex-shrink: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .history-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 9px;
+    }
+
+    /* ==================== 统一左题右画布工作台（任务 1 / 2 / 3 共用） ==================== */
+    .task-shell {
+      flex: 1;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 324px minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .left-task-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .panel-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .panel-tag {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #eef2f7;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .task-counter {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .step-dots {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .step-dot-bar {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      transition: background 0.2s;
+    }
+    .step-dot-bar.done { background: var(--green); }
+    .step-dot-bar.curr { background: var(--blue); }
+
+    .prompt-box {
+      border: 1.5px solid #bfdbfe;
+      background: #f8fbff;
+      border-radius: 10px;
+      padding: 12px 13px;
+      flex-shrink: 0;
+    }
+    .prompt-box-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 5px;
+      letter-spacing: 0.3px;
+    }
+    .prompt-box-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.5;
+    }
+    .prompt-box-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+    .panel-info-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      background: #fafcff;
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.5;
+      flex-shrink: 0;
+    }
+    .panel-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .panel-actions-col .btn { width: 100%; }
+
+    .side-panel-fixed {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .side-panel-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    /* ==================== 右侧全宽全高画布卡片 ==================== */
+    .canvas-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
+    }
+    .canvas-header {
+      height: 42px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fafcff;
+      flex-shrink: 0;
+    }
+    .canvas-header-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .wire-header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      color: var(--navy);
+      max-width: 520px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .wire-header-pill[hidden] { display: none; }
+    .wire-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .wire-comp-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wire-pin-bold { font-weight: 800; flex-shrink: 0; }
+
+    .stage-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      user-select: none;
+    }
+    .stage-wrap.wokwi-theme {
+      background-color: #26292e;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .stage-wrap.abstract-theme {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, #eef2f7 1px, transparent 1px),
+        linear-gradient(to bottom, #eef2f7 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .stage-canvas, .stage-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 任务 1 引脚热点 */
+    .pin-hotspot { cursor: pointer; }
+    .pin-hotspot:hover .pin-hit-ring {
+      stroke: #38bdf8;
+      stroke-width: 2.5;
+      fill: rgba(56, 189, 248, 0.28);
+    }
+
+    /* 任务 2 元件库与自建面板 */
+    .needed-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .needed-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+    }
+    .needed-chip.done {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+      text-decoration: line-through;
+      opacity: 0.88;
+    }
+    .lib-search {
+      width: 100%;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .lib-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .lib-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.14s;
+      flex-shrink: 0;
+    }
+    .lib-item:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .lib-item.added { border-color: var(--green); background: var(--green-soft); }
+    .lib-thumb {
+      width: 42px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      background: #2b2d30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .lib-meta { min-width: 0; flex: 1; }
+    .lib-name { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+    .lib-pins { font-size: 11px; color: var(--muted); }
+
+    .builder-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px;
+      background: #f8fbff;
+    }
+    .pin-row-edit {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 86px 26px;
+      gap: 5px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+    .pin-row-edit input, .pin-row-edit select {
+      min-width: 0;
+      width: 100%;
+      height: 29px;
+      padding: 0 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .ref-card {
+      border: 1px dashed #94a3b8;
+      border-radius: 9px;
+      padding: 8px 10px;
+      background: #fffdf5;
+      font-size: 12px;
+      line-height: 1.48;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      padding: 4px 0;
+    }
+    .checklist-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+    .checklist-dot.ok { background: var(--green); color: #fff; }
+
+    /* ==================== 阶段评价量表页（全宽单屏 + 1-5 表情直观指引） ==================== */
+    .full-panel-card {
+      width: 100%;
+      max-width: 1460px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+    .panel-head-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .face-legend {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .face-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+    }
+    .face-legend-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+    .face-legend-score { font-size: 12px; font-weight: 800; color: var(--navy); }
+    .face-legend-desc { font-size: 11.5px; color: var(--muted); }
+
+    .scale-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      gap: 10px;
+      align-content: stretch;
+    }
+    .scale-grid.cols-1 {
+      grid-template-columns: minmax(0, 960px);
+      justify-content: center;
+      align-content: center;
+      gap: 14px;
+    }
+    .scale-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+    }
+    .scale-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+    }
+
+    .scale-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fff;
+      min-height: 0;
+    }
+    .scale-grid.cols-1 .scale-item {
+      flex-direction: row;
+      align-items: center;
+      padding: 16px 20px;
+    }
+    .scale-item.answered {
+      border-color: #93c5fd;
+      background: #fafdff;
+    }
+    .scale-q-text {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.42;
+    }
+    .scale-dim-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 700;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .stars-wrap {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .scale-grid.cols-1 .stars-wrap {
+      width: 340px;
+    }
+    .star-btn {
+      height: 44px;
+      padding: 3px 2px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.13s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      font-family: inherit;
+    }
+    .star-btn:hover { border-color: var(--blue); background: #f8fbff; transform: translateY(-1px); }
+    .star-btn .score-num { font-size: 11.5px; font-weight: 800; line-height: 1; }
+    .star-btn.active[data-val="1"] { background: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+    .star-btn.active[data-val="2"] { background: #ffedd5; border-color: #f97316; color: #c2410c; }
+    .star-btn.active[data-val="3"] { background: #fef3c7; border-color: #eab308; color: #a16207; }
+    .star-btn.active[data-val="4"] { background: #dcfce7; border-color: #22c55e; color: #15803d; }
+    .star-btn.active[data-val="5"] { background: #bbf7d0; border-color: #16a34a; color: #166534; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18); }
+
+    /* ==================== 客观迁移测验页（全宽 2 列单屏无滚动） ==================== */
+    .quiz-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: 1fr 1fr auto;
+      gap: 10px;
+    }
+    .quiz-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 0;
+    }
+    .quiz-item.span-full {
+      grid-column: 1 / -1;
+    }
+    .quiz-item.answered {
+      border-color: #93c5fd;
+      background: #fafdff;
+    }
+    .quiz-q {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.42;
+    }
+    .quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .quiz-item.span-full .quiz-opts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .quiz-opt {
+      padding: 7px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      background: #fff;
+      transition: all 0.13s;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+    }
+    .quiz-opt:hover { border-color: var(--blue); background: #f8fbff; }
+    .quiz-opt.selected {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .panel-foot-bar {
+      flex-shrink: 0;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==================== 居中单页（练习 / 休息 / 完成） ==================== */
+    .center-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .center-hero {
+      width: 100%;
+      max-width: 780px;
+      text-align: center;
+      padding: 28px 32px;
+    }
+    .big-clock {
+      font-size: 54px;
+      font-weight: 800;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+      margin: 12px 0;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13px;
+      text-align: left;
+    }
+    .summary-table th, .summary-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+    }
+    .summary-table th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .flex-center {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* ==================== 底部轻提示 Toast ==================== */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 999;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+    .toast.ok { background: var(--green); }
+    .toast.err { background: var(--red); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand-dot"></span>
+      <span class="topbar-title">可视化电子原型交互测试</span>
+      <span id="top-version-badge" class="version-badge">主试准备</span>
+    </div>
+    <div class="topbar-center">
+      <div class="progress-steps" id="top-steps">
+        <span class="step-chip active" data-step="setup">准备</span>
+        <span class="step-chip" data-step="p1">第 1 套方案</span>
+        <span class="step-chip" data-step="rest">中场休息</span>
+        <span class="step-chip" data-step="p2">第 2 套方案</span>
+        <span class="step-chip" data-step="done">完成提交</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="top-pid-label">未开始</span>
+      <span id="top-timer-pill" class="timer-pill">
+        <span id="top-timer-stage" class="timer-stage-name">准备</span>
+        <span id="top-timer">00:00</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- ==================== 页面 0：主试配置与被试基础信息 ==================== -->
+  <section id="page-setup" class="page active">
+    <div class="card setup-card">
+      <div>
+        <h1 class="section-title">主试开测配置与被试基础信息</h1>
+        <p class="section-sub">
+          本程序为第一轮预实验独立离线交互探针，包含「2 套测试方案 × 3 项操作任务 + 阶段评价量表 + 引脚迁移测验」。完成后自动导出结构化 CSV 并写入本机汇总缓存。
+        </p>
+      </div>
+
+      <div class="setup-grid">
+        <div>
+          <div class="form-row">
+            <div class="field">
+              <label for="inp-pid">被试编号</label>
+              <input id="inp-pid" type="text" value="P01" placeholder="如 P01" />
+            </div>
+            <div class="field">
+              <label for="inp-age">年龄（岁，协变量）</label>
+              <input id="inp-age" type="number" min="5" max="99" step="1" value="10" placeholder="请输入年龄" />
+            </div>
+            <div class="field">
+              <label for="inp-grade">所在年级</label>
+              <select id="inp-grade">
+                <option value="3">三年级（低段3-4）</option>
+                <option value="4" selected>四年级（低段3-4）</option>
+                <option value="5">五年级（高段5-6）</option>
+                <option value="6">六年级（高段5-6）</option>
+              </select>
+            </div>
+          </div>
+
+          <label style="display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:4px;">
+            选择测试小组（按编号 P01–P05 / P06–P10 / P11–P15 / P16–P20 连续顺序自动对应）
+          </label>
+          <div class="group-cards" id="group-cards"></div>
+
+          <details style="margin-top:6px;border:1px solid var(--border);border-radius:9px;padding:8px 11px;background:#fafcff;">
+            <summary style="font-size:12px;font-weight:700;color:var(--blue);cursor:pointer;">
+              高级：单套自由开关测试（正式施测默认跑完整双方案，无需修改）
+            </summary>
+            <div style="margin-top:8px;font-size:12px;display:flex;flex-direction:column;gap:6px;">
+              <label><input type="checkbox" id="chk-custom-mode" /> 仅运行单套方案并手动指定 A/B/C 开关</label>
+              <div id="custom-switches" style="display:none;padding-left:16px;line-height:1.8;">
+                <label><input type="checkbox" id="sw-a" checked /> 变量 A：极简抽象（关 = Wokwi 拟真）</label><br/>
+                <label><input type="checkbox" id="sw-b" checked /> 变量 B：对照自建入库（关 = 24 项查库筛选）</label><br/>
+                <label><input type="checkbox" id="sw-c" checked /> 变量 C：聚焦锁定屏蔽（关 = 全显无屏蔽）</label><br/>
+                <label>题卷：
+                  <select id="sw-paper" style="height:26px;margin-left:6px;">
+                    <option value="1">题卷一（光控多灯提醒器）</option>
+                    <option value="2">题卷二（感应多灯报警器）</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:7px;">
+            开测前先验经验调查（共 3 题，自动计算先验分 0–6，供回归与协变量核验）
+          </div>
+          <div id="prior-questions"></div>
+          <div style="font-size:12.5px;color:var(--blue);font-weight:700;margin-top:4px;">
+            当前先验知识得分：<span id="prior-score-display">0</span> / 6 分
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-footer">
+        <div class="history-inline">
+          <span>本机已完成：<strong id="history-count" style="color:var(--blue);">0</strong> 人</span>
+          <span id="history-pids" style="color:var(--muted);"></span>
+          <button id="btn-export-all-csv" class="btn btn-outline btn-sm" disabled>导出全部汇总 CSV</button>
+          <button id="btn-clear-history" class="btn btn-outline btn-sm" disabled>清空历史</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button id="btn-resume-draft" class="btn btn-outline" style="display:none;">恢复未完成断点</button>
+          <button id="btn-start-exp" class="btn btn-primary">锁定配置并进入操作练习 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页面 1：测试前鼠标连线练习 ==================== -->
+  <section id="page-warmup" class="page">
+    <div class="center-shell">
+      <div class="card center-hero">
+        <h2 class="section-title" style="font-size:22px;">测试前操作练习：鼠标拖拽连线</h2>
+        <p class="section-sub" style="font-size:14px;max-width:600px;margin:8px auto 18px;">
+          本次实验包含两套不同界面的电子电路任务（每套含 3 项操作任务、阶段评价量表与 5 题引脚测验），两套之间安排 2 分钟休息。测试不计成绩，请按页面指引操作并如实评分。
+        </p>
+        <div style="border:1.5px dashed var(--blue);border-radius:12px;padding:16px;background:#f8fbff;max-width:560px;margin:0 auto 20px;">
+          <div style="font-weight:800;color:var(--navy);margin-bottom:8px;font-size:14px;">练习要求：按住左侧「起点」蓝色圆点不放，拖动至右侧「终点」绿色圆点后松开</div>
+          <svg id="warmup-svg" viewBox="0 0 460 110" width="100%" height="110" style="background:#fff;border-radius:10px;border:1px solid var(--border);touch-action:none;user-select:none;">
+            <line id="warmup-temp-line" x1="95" y1="55" x2="95" y2="55" stroke="#2196f3" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" opacity="0" />
+            <line id="warmup-line" x1="95" y1="55" x2="365" y2="55" stroke="#2e9e45" stroke-width="5" stroke-linecap="round" opacity="0" />
+            <g id="warmup-a" style="cursor:crosshair;">
+              <rect x="25" y="30" width="70" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2" />
+              <text x="60" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">起点</text>
+              <circle id="warmup-a-pin" cx="95" cy="55" r="11" fill="#2b6cb0" stroke="#fff" stroke-width="2.5" />
+            </g>
+            <g id="warmup-b" style="cursor:crosshair;">
+              <rect x="365" y="30" width="70" height="50" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2" />
+              <text x="400" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">终点</text>
+              <circle id="warmup-b-halo" cx="365" cy="55" r="18" fill="rgba(30,132,73,0.16)" stroke="#1e8449" stroke-width="2" opacity="0" />
+              <circle id="warmup-b-pin" cx="365" cy="55" r="11" fill="#1e8449" stroke="#fff" stroke-width="2.5" />
+            </g>
+          </svg>
+          <div id="warmup-status" style="margin-top:8px;font-size:13px;color:var(--muted);">请按住左侧「起点」蓝色圆点并向右拖动至「终点」绿色圆点后松开</div>
+        </div>
+        <button id="btn-begin-period1" class="btn btn-primary" disabled>练习完成，开始第 1 套测试 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页面 2：任务 1（引脚识别 · 统一左题右画布） ==================== -->
+  <section id="page-task1" class="page">
+    <div class="task-shell">
+      <aside class="left-task-panel">
+        <div class="panel-top-row">
+          <span class="panel-tag">任务 1 · 引脚识别</span>
+          <span id="t1-counter" class="task-counter">第 1 / 6 题</span>
+        </div>
+        <div id="t1-progress-bars" class="step-dots"></div>
+        <div class="prompt-box">
+          <div class="prompt-box-label">当前测试题目</div>
+          <div id="t1-prompt" class="prompt-box-text">正在加载题目…</div>
+          <div id="t1-sub" class="prompt-box-sub">请在右侧画布中点击对应模块上的目标引脚。</div>
+        </div>
+        <div class="panel-info-box">
+          <div style="font-weight:700;color:var(--navy);margin-bottom:4px;">操作说明</div>
+          <div>1. 核对题目中的<strong>模块名称</strong>与<strong>引脚标识</strong>；</div>
+          <div>2. 直接点击右侧对应引脚即可判定；</div>
+          <div>3. 若选择有误可继续查找，全部 6 题完成后自动进入阶段评价。</div>
+        </div>
+        <div style="margin-top:auto;font-size:12px;color:var(--muted);padding-top:8px;border-top:1px solid var(--border);">
+          当前电路：<strong id="t1-circuit-name" style="color:var(--navy);"></strong>
+        </div>
+      </aside>
+
+      <div class="canvas-card">
+        <div class="canvas-header">
+          <span class="canvas-header-title" id="t1-stage-title">任务 1 · 引脚识别画布</span>
+          <span style="font-size:12px;color:var(--muted);">完成全部 6 题后自动跳转评价量表</span>
+        </div>
+        <div id="t1-stage-wrap" class="stage-wrap">
+          <svg id="t1-svg" class="stage-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页面 3：任务 2（模块添加与连线搭建 · 统一左题右画布） ==================== -->
+  <section id="page-task2" class="page">
+    <div class="task-shell">
+      <aside class="left-task-panel" id="t2-side-panel"></aside>
+
+      <div class="canvas-card">
+        <div class="canvas-header">
+          <span class="canvas-header-title">任务 2 · 基础电路搭建画布</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="t2-wire-hint" style="font-size:12px;color:var(--blue);font-weight:600;">请先在左侧添加所需模块</span>
+            <button id="btn-t2-undo" class="btn btn-outline btn-sm">撤销上条线</button>
+            <button id="btn-t2-submit" class="btn btn-success btn-sm" disabled>提交本关电路</button>
+          </div>
+        </div>
+        <div id="t2-stage-wrap" class="stage-wrap abstract-theme">
+          <canvas id="t2-canvas" class="stage-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页面 4：任务 3（多线电路排查与修改 · 统一左题右画布） ==================== -->
+  <section id="page-task3" class="page">
+    <div class="task-shell">
+      <aside class="left-task-panel">
+        <div class="panel-top-row">
+          <span class="panel-tag">任务 3 · 线路排查与修改</span>
+          <span id="t3-counter" class="task-counter">第 1 / 4 题</span>
+        </div>
+        <div id="t3-progress-bars" class="step-dots"></div>
+        <div class="prompt-box">
+          <div class="prompt-box-label">当前测试题目</div>
+          <div id="t3-prompt" class="prompt-box-text">正在加载题目…</div>
+          <div class="prompt-box-sub">先在右侧画布点击目标导线选中，再执行改接或删除操作。</div>
+        </div>
+        <div class="panel-info-box">
+          <div style="font-weight:700;color:var(--navy);margin-bottom:4px;">当前选中状态</div>
+          <div id="t3-selection-info" style="color:var(--muted);">当前未选中导线（请先点击目标导线）</div>
+        </div>
+        <div class="panel-actions-col">
+          <button id="btn-t3-rewire" class="btn btn-primary" disabled>改接该线主控端引脚</button>
+          <button id="btn-t3-delete" class="btn btn-danger" disabled>删除选中导线</button>
+          <button id="btn-t3-deselect" class="btn btn-outline" disabled>取消选中</button>
+        </div>
+        <div style="margin-top:auto;font-size:11.5px;color:var(--muted);line-height:1.5;padding-top:8px;border-top:1px solid var(--border);">
+          提示：选中导线后，可直接按住主控端蓝色圆点拖动至目标引脚完成改接，或点击上方按钮操作。
+        </div>
+      </aside>
+
+      <div class="canvas-card">
+        <div class="canvas-header">
+          <span class="canvas-header-title">多线电路排查与修改画布</span>
+          <div id="t3-header-pill" class="wire-header-pill" hidden>
+            <span id="t3-pill-dot" class="wire-dot"></span>
+            <span id="t3-pill-src-comp" class="wire-comp-name"></span>
+            <span id="t3-pill-src-pin" class="wire-pin-bold"></span>
+            <span>↔</span>
+            <span id="t3-pill-tgt-comp" class="wire-comp-name"></span>
+            <span id="t3-pill-tgt-pin" class="wire-pin-bold"></span>
+          </div>
+          <span id="t3-wire-count" style="font-size:12px;color:var(--muted);">16 条连线</span>
+        </div>
+        <div id="t3-stage-wrap" class="stage-wrap abstract-theme">
+          <canvas id="t3-canvas" class="stage-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页面 5：阶段评价量表页（单屏无滚动 + 1-5 表情指引） ==================== -->
+  <section id="page-scale" class="page">
+    <div class="card full-panel-card">
+      <div class="panel-head-flex">
+        <div>
+          <h2 id="scale-title" class="section-title">阶段体验评价量表</h2>
+          <p id="scale-sub" class="section-sub">请根据刚才的实际操作感受，在每题下方选择最符合的评分（1 分 = 非常不符合，5 分 = 非常符合）。</p>
+        </div>
+        <span id="scale-progress" class="task-counter">已答 0 / 0 题</span>
+      </div>
+
+      <div id="scale-face-legend" class="face-legend"></div>
+
+      <div id="scale-list" class="scale-grid"></div>
+
+      <div class="panel-foot-bar">
+        <span style="font-size:12.5px;color:var(--muted);">所有题目均完成后可点击右侧按钮进入下一环节。</span>
+        <button id="btn-scale-next" class="btn btn-primary" disabled>提交评分并继续 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页面 6：引脚规律迁移测验（全宽 2 列单屏无滚动） ==================== -->
+  <section id="page-quiz" class="page">
+    <div class="card full-panel-card">
+      <div class="panel-head-flex">
+        <div>
+          <h2 class="section-title">引脚规律迁移测验（共 5 题，满分 10 分）</h2>
+          <p class="section-sub">以下题目涉及外观与配色不同的新电子模块，请根据你刚才掌握的引脚命名与连接规律选出正确选项。</p>
+        </div>
+        <span id="quiz-progress" class="task-counter">已答 0 / 5 题</span>
+      </div>
+
+      <div id="quiz-list" class="quiz-grid"></div>
+
+      <div class="panel-foot-bar">
+        <span style="font-size:12.5px;color:var(--muted);">建议在 2 分钟内独立完成全部 5 道单选题。</span>
+        <button id="btn-quiz-submit" class="btn btn-success" disabled>提交测验并进入任务 3 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页面 7：中场休息页 ==================== -->
+  <section id="page-rest" class="page">
+    <div class="center-shell">
+      <div class="card center-hero">
+        <h2 class="section-title" style="font-size:23px;">第 1 套测试方案已完成</h2>
+        <p class="section-sub" style="font-size:14.5px;margin-top:8px;">
+          第 1 套测试数据已自动暂存。请休息 2 分钟放松视力，休息结束后点击下方按钮进入第 2 套测试方案。
+        </p>
+        <div id="rest-clock" class="big-clock">02:00</div>
+        <div class="flex-center">
+          <button id="btn-start-period2" class="btn btn-primary">休息结束，开始第 2 套方案 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 页面 8：完成与数据自动导出页 ==================== -->
+  <section id="page-done" class="page">
+    <div class="center-shell">
+      <div class="card center-hero" style="max-width:900px;">
+        <h2 class="section-title" style="font-size:24px;color:var(--green);">全部测试已完成，感谢配合</h2>
+        <p class="section-sub" style="font-size:14px;margin-top:6px;">
+          本次完整实验记录（含基础信息、3 项任务客观用时与错误次数、全部量表评分及迁移测验得分）已自动生成结构化 CSV 文件并下载，同时保存至本机汇总缓存。
+        </p>
+        <div id="done-summary-wrap"></div>
+        <div class="flex-center">
+          <button id="btn-download-csv" class="btn btn-success">重新下载本次 CSV</button>
+          <button id="btn-download-json" class="btn btn-outline">下载完整明细 JSON</button>
+          <button id="btn-download-all-from-done" class="btn btn-primary">导出本机全部汇总 CSV</button>
+          <button id="btn-next-child" class="btn btn-outline">准备下一位被试</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /**
+     * 公网部署预留配置：本地离线版本保持 enabled: false；
+     * 未来部署公网并接入 Supabase 时，只需将 enabled 改为 true 并填入 url 与 publishableKey。
+     */
+    const SUPABASE_CONFIG = {
+      enabled: false,
+      url: '',
+      publishableKey: '',
+      table: 'preexp_sessions'
+    };
+
+    const STORAGE_HISTORY_KEY = 'fh_preexp_history_v2';
+    const STORAGE_DRAFT_KEY = 'fh_preexp_draft_v2';
+
+    /** 5 类电气语义色（与 Fast Hardware v0.3.0 保持唯一真源一致） */
+    const PIN_COLORS = {
+      power: '#e53935',
+      ground: '#212529',
+      digital_io: '#2e9e45',
+      analog_io: '#d99b00',
+      special: '#7c3aed'
+    };
+
+    /** 1-5 级评分表情配置（矢量 SVG，跨系统统一清晰展示） */
+    const SCORE_FACES = [
+      { val: 1, label: '非常不符合', color: '#dc2626', bg: '#fee2e2', mouth: 'M 9 19 Q 14 14 19 19', tear: true },
+      { val: 2, label: '不太符合', color: '#ea580c', bg: '#ffedd5', mouth: 'M 9.5 18.5 Q 14 15.5 18.5 18.5', tear: false },
+      { val: 3, label: '一般', color: '#ca8a04', bg: '#fef3c7', mouth: 'M 9.5 17.5 L 18.5 17.5', tear: false },
+      { val: 4, label: '比较符合', color: '#16a34a', bg: '#dcfce7', mouth: 'M 9.5 16 Q 14 19.5 18.5 16', tear: false },
+      { val: 5, label: '非常符合', color: '#15803d', bg: '#bbf7d0', mouth: 'M 8.5 15.5 Q 14 21.5 19.5 15.5', tear: false, happyEyes: true }
+    ];
+
+    function buildFaceSvg(val, size = 24) {
+      const f = SCORE_FACES[val - 1] || SCORE_FACES[2];
+      const eyes = f.happyEyes
+        ? `<path d="M 8.2 11.2 Q 10.2 9 12.2 11.2" fill="none" stroke="${f.color}" stroke-width="1.8" stroke-linecap="round"/>
+           <path d="M 15.8 11.2 Q 17.8 9 19.8 11.2" fill="none" stroke="${f.color}" stroke-width="1.8" stroke-linecap="round"/>`
+        : `<circle cx="10.2" cy="11" r="1.5" fill="${f.color}"/>
+           <circle cx="17.8" cy="11" r="1.5" fill="${f.color}"/>`;
+      const tear = f.tear ? `<path d="M 9.2 13.4 Q 8.4 15.6 9.8 15.8 Q 10.8 15.6 9.9 13.4 Z" fill="#38bdf8"/>` : '';
+      return `<svg viewBox="0 0 28 28" width="${size}" height="${size}" style="flex-shrink:0;">
+        <circle cx="14" cy="14" r="12" fill="${f.bg}" stroke="${f.color}" stroke-width="1.8"/>
+        ${eyes}
+        ${tear}
+        <path d="${f.mouth}" fill="none" stroke="${f.color}" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    /** 4 个测试小组排班定义（20 人每组 5 人连续顺排，10 人先甲后乙 / 10 人先乙后甲） */
+    const GROUP_PLANS = {
+      1: { name: '第 1 组', pids: 'P01–P05', orderType: 'A_then_B', periods: [{ scheme: 'A', paper: 1, swA: 0, swB: 0, swC: 0 }, { scheme: 'B', paper: 2, swA: 1, swB: 1, swC: 1 }] },
+      2: { name: '第 2 组', pids: 'P06–P10', orderType: 'A_then_B', periods: [{ scheme: 'A', paper: 2, swA: 0, swB: 0, swC: 0 }, { scheme: 'B', paper: 1, swA: 1, swB: 1, swC: 1 }] },
+      3: { name: '第 3 组', pids: 'P11–P15', orderType: 'B_then_A', periods: [{ scheme: 'B', paper: 1, swA: 1, swB: 1, swC: 1 }, { scheme: 'A', paper: 2, swA: 0, swB: 0, swC: 0 }] },
+      4: { name: '第 4 组', pids: 'P16–P20', orderType: 'B_then_A', periods: [{ scheme: 'B', paper: 2, swA: 1, swB: 1, swC: 1 }, { scheme: 'A', paper: 1, swA: 0, swB: 0, swC: 0 }] }
+    };
+
+    /** 开测前 3 题先验经验调查（0-6 分，供回归与协变量核验） */
+    const PRIOR_QUESTIONS = [
+      {
+        id: 'pq1',
+        title: '1. 是否接触过电子积木、机器人套件或开源硬件（如 Arduino / micro:bit）？',
+        options: [
+          { label: '从未接触 (0分)', score: 0 },
+          { label: '接触过几次 (1分)', score: 1 },
+          { label: '经常使用 (2分)', score: 2 }
+        ]
+      },
+      {
+        id: 'pq2',
+        title: '2. 是否了解电子模块中“电源正极（VCC / 5V）”与“接地负极（GND）”的概念？',
+        options: [
+          { label: '未听说过 (0分)', score: 0 },
+          { label: '听说过但不确定 (1分)', score: 1 },
+          { label: '能够清晰区分 (2分)', score: 2 }
+        ]
+      },
+      {
+        id: 'pq3',
+        title: '3. 平时使用电脑鼠标进行点击、拖拽操作的熟练程度如何？',
+        options: [
+          { label: '不太熟练 (0分)', score: 0 },
+          { label: '一般 (1分)', score: 1 },
+          { label: '非常熟练 (2分)', score: 2 }
+        ]
+      }
+    ];
+
+    /** 量表定义（与论文附录 Word 版 18 题严格对齐，纯结构化 1-5 级评分） */
+    const SCALES = {
+      t1: {
+        title: '任务 1 阶段评价 · 画面清晰度与引脚辨识',
+        sub: '请结合刚才“引脚识别”任务的实际体验，为以下 3 项陈述评分（1 = 非常不符合，5 = 非常符合）：',
+        items: [
+          { id: 'A1', dim: '标识清晰', text: '画面上的引脚名称很容易一眼看清，不需要反复辨认' },
+          { id: 'A2', dim: '减少干扰', text: '模块的外观细节没有造成干扰，能够快速定位目标引脚' },
+          { id: 'A3', dim: '颜色辅助', text: '用颜色区分电源、接地与信号引脚有助于更快找到正确位置' }
+        ]
+      },
+      t2: {
+        title: '任务 2 阶段评价 · 模块搭建体验与认知负荷',
+        sub: '请结合刚才“添加模块并连线”的实际过程，为以下 9 项陈述评分（1 = 非常不符合，5 = 非常符合）：',
+        items: [
+          { id: 'B1', dim: '任务难度', text: '刚才这项电路搭建任务本身对我来说有一定难度' },
+          { id: 'B2', dim: '任务难度', text: '同时记住多条导线的连接关系让我感到思考压力较大' },
+          { id: 'B3', dim: '任务难度', text: '理解这个电路需要用到哪些引脚比较费力' },
+          { id: 'B4', dim: '界面干扰', text: '查找或添加模块的操作步骤较为繁琐、不够直接' },
+          { id: 'B5', dim: '界面干扰', text: '画布和侧栏的信息排列显得杂乱，容易看花眼' },
+          { id: 'B6', dim: '界面干扰', text: '界面中的部分提示信息不够明确，耽误了操作时间' },
+          { id: 'B7', dim: '理解收获', text: '完成这项任务后，我更清楚不同引脚各自的作用' },
+          { id: 'B8', dim: '理解收获', text: '刚才的操作帮助我记住了电源、接地与信号引脚的区别' },
+          { id: 'B9', dim: '理解收获', text: '如果更换一个新的传感器模块，我认为自己也能推断出接法' }
+        ]
+      },
+      t3: {
+        title: '任务 3 阶段评价 · 多线排查体验与整体满意度',
+        sub: '请结合刚才“多线电路改接与拆除”及整套界面的使用感受，为以下 6 项陈述评分：',
+        items: [
+          { id: 'C1', dim: '寻线效率', text: '在多条导线交错的画布中找到指定导线比较轻松' },
+          { id: 'C2', dim: '端点辨识', text: '选中一条导线后，能迅速看清其两端连接的具体引脚' },
+          { id: 'C3', dim: '操作信心', text: '在改接或删除导线时，不担心误点或误删旁边的其他导线' },
+          { id: 'S1', dim: '整体满意', text: '这套电路搭建界面整体操作顺手、容易上手' },
+          { id: 'S2', dim: '整体满意', text: '这套界面的视觉风格和颜色区分清晰舒适' },
+          { id: 'S3', dim: '整体满意', text: '如果后续继续学习电子原型制作，我愿意使用这套界面' }
+        ]
+      }
+    };
+
+    /** 2 分钟「引脚规律迁移测验」等值双卷（每卷 5 题，每题 2 分，满分 10 分） */
+    const QUIZZES = {
+      1: [
+        { q: '1. 一块新传感器印有 VIN、GND、OUT 三个引脚，哪一个引脚应接电源正极（红线）？', opts: ['A. VIN', 'B. GND', 'C. OUT', 'D. 任意连接'], ans: 0 },
+        { q: '2. 一颗新彩灯模块印有 3V3、G、SIG 三个引脚，哪一个引脚表示“接地负极（黑线）”？', opts: ['A. 3V3', 'B. G', 'C. SIG', 'D. 以上都不是'], ans: 1 },
+        { q: '3. 一块显示屏模块包含 VCC、GND、SCL、SDA 四个引脚，哪一对引脚用于传输通信信号？', opts: ['A. VCC 和 GND', 'B. SCL 和 SDA', 'C. VCC 和 SCL', 'D. GND 和 SDA'], ans: 1 },
+        { q: '4. 当光敏传感器与红灯 LED 同时连接至主控板时，两者的 GND 引脚应当如何连接？', opts: ['A. 悬空不接', 'B. 均连接至主控板的 GND（共地）', 'C. 连接至主控板 5V', 'D. 互连至信号脚 D2'], ans: 1 },
+        { q: '5. 若将传感器更换为外观与颜色完全不同的外壳，但引脚仍标注 VCC / GND / AO，接线方式是否改变？', opts: ['A. 不变，按引脚功能标识连接即可', 'B. 完全改变，需重新学习', 'C. 只能依据外壳颜色判断', 'D. 无法判断'], ans: 0 }
+      ],
+      2: [
+        { q: '1. 一款全新外观的测距模块印有 5V、GND、TRIG、ECHO，哪一个引脚应接电源正极（红线）？', opts: ['A. TRIG', 'B. ECHO', 'C. 5V', 'D. GND'], ans: 2 },
+        { q: '2. 一块按键模块印有 S、V、- 三个引脚，其中表示“接地负极（黑线）”的引脚是？', opts: ['A. S', 'B. V', 'C. -', 'D. 任意引脚'], ans: 2 },
+        { q: '3. 单色 LED 模块包含 +（正极）与 -（负极）两脚，要由主控控制其亮灭，+ 引脚应连接至？', opts: ['A. 主控数字信号引脚（如 D5）', 'B. 主控 GND', 'C. 其他按键的 GND', 'D. 保持悬空'], ans: 0 },
+        { q: '4. 当轻触按键与超声波模块同时接入主控板工作时，各自的 GND 引脚应如何处理？', opts: ['A. 仅连接其中一个即可', 'B. 均连接至主控板的 GND（共地）', 'C. 均连接至 5V 正极', 'D. 共同接至同一信号脚'], ans: 1 },
+        { q: '5. 更换另一厂家生产的同类模块后，排针左右顺序发生颠倒，接线时应依据什么判断？', opts: ['A. 仍按从左到右的固定位置连接', 'B. 依据每个引脚旁标注的功能名称（VCC/GND/信号）', 'C. 依据模块封装尺寸', 'D. 随机尝试'], ans: 1 }
+      ]
+    };
+
+    /** 任务 1 双题卷（1 主控 + 4 小灯 + 传感器 + 蜂鸣器/按键） */
+    const TASK1_PAPERS = {
+      1: {
+        title: '光控多灯提醒器',
+        components: [
+          {
+            id: 'mcu', name: 'Arduino UNO 主控', kind: 'uno', x: 350, y: 205, w: 260, h: 130,
+            pins: [
+              { name: '5V', type: 'power', side: 'top', idx: 0, total: 6 },
+              { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 6 },
+              { name: 'D2', type: 'digital_io', side: 'top', idx: 2, total: 6 },
+              { name: 'D3', type: 'digital_io', side: 'top', idx: 3, total: 6 },
+              { name: 'D4', type: 'digital_io', side: 'top', idx: 4, total: 6 },
+              { name: 'D5', type: 'digital_io', side: 'top', idx: 5, total: 6 },
+              { name: 'A0', type: 'analog_io', side: 'bottom', idx: 0, total: 4 },
+              { name: 'D6', type: 'digital_io', side: 'bottom', idx: 1, total: 4 },
+              { name: 'GND2', display: 'GND', type: 'ground', side: 'bottom', idx: 2, total: 4 },
+              { name: '3V3', type: 'power', side: 'bottom', idx: 3, total: 4 }
+            ]
+          },
+          { id: 'led_r', name: '红灯 LED', kind: 'led', color: '#ef4444', x: 85, y: 66, w: 124, h: 66, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+          { id: 'led_y', name: '黄灯 LED', kind: 'led', color: '#eab308', x: 265, y: 48, w: 124, h: 66, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+          { id: 'led_g', name: '绿灯 LED', kind: 'led', color: '#22c55e', x: 565, y: 48, w: 124, h: 66, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+          { id: 'led_b', name: '蓝灯 LED', kind: 'led', color: '#3b82f6', x: 745, y: 66, w: 124, h: 66, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+          { id: 'ldr', name: '光敏传感器', kind: 'ldr', x: 95, y: 392, w: 170, h: 86, pins: [{ name: 'VCC', type: 'power', side: 'top', idx: 0, total: 3 }, { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 3 }, { name: 'AO', type: 'analog_io', side: 'top', idx: 2, total: 3 }] },
+          { id: 'buz', name: '有源蜂鸣器', kind: 'buzzer', x: 695, y: 392, w: 165, h: 86, pins: [{ name: 'SIG', type: 'digital_io', side: 'top', idx: 0, total: 2 }, { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 2 }] }
+        ],
+        questions: [
+          { text: '请找到【光敏传感器】的电源正极引脚 VCC 并点击它', compId: 'ldr', pin: 'VCC' },
+          { text: '请找到【有源蜂鸣器】的接地引脚 GND 并点击它', compId: 'buz', pin: 'GND' },
+          { text: '请找到【Arduino UNO 主控】的模拟输入引脚 A0 并点击它', compId: 'mcu', pin: 'A0' },
+          { text: '请找到【绿灯 LED】的正极控制引脚 + 并点击它', compId: 'led_g', pin: '+' },
+          { text: '请找到【光敏传感器】的模拟信号引脚 AO 并点击它', compId: 'ldr', pin: 'AO' },
+          { text: '请找到【Arduino UNO 主控】的数字引脚 D4 并点击它', compId: 'mcu', pin: 'D4' }
+        ]
+      },
+      2: {
+        title: '感应多灯报警器',
+        components: [
+          {
+            id: 'mcu', name: 'Arduino Nano 主控', kind: 'nano', x: 350, y: 205, w: 260, h: 130,
+            pins: [
+              { name: '5V', type: 'power', side: 'top', idx: 0, total: 6 },
+              { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 6 },
+              { name: 'D2', type: 'digital_io', side: 'top', idx: 2, total: 6 },
+              { name: 'D3', type: 'digital_io', side: 'top', idx: 3, total: 6 },
+              { name: 'D4', type: 'digital_io', side: 'top', idx: 4, total: 6 },
+              { name: 'D5', type: 'digital_io', side: 'top', idx: 5, total: 6 },
+              { name: 'D6', type: 'digital_io', side: 'bottom', idx: 0, total: 4 },
+              { name: 'D7', type: 'digital_io', side: 'bottom', idx: 1, total: 4 },
+              { name: 'GND2', display: 'GND', type: 'ground', side: 'bottom', idx: 2, total: 4 },
+              { name: 'A1', type: 'analog_io', side: 'bottom', idx: 3, total: 4 }
+            ]
+          },
+          { id: 'led_1', name: '指示灯 1（红）', kind: 'led', color: '#ef4444', x: 85, y: 66, w: 124, h: 66, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+          { id: 'led_2', name: '指示灯 2（橙）', kind: 'led', color: '#f97316', x: 265, y: 48, w: 124, h: 66, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+          { id: 'led_3', name: '指示灯 3（绿）', kind: 'led', color: '#22c55e', x: 565, y: 48, w: 124, h: 66, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+          { id: 'led_4', name: '指示灯 4（蓝）', kind: 'led', color: '#3b82f6', x: 745, y: 66, w: 124, h: 66, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+          { id: 'ultra', name: '超声波测距', kind: 'ultrasonic', x: 90, y: 392, w: 190, h: 86, pins: [{ name: 'VCC', type: 'power', side: 'top', idx: 0, total: 4 }, { name: 'TRIG', type: 'digital_io', side: 'top', idx: 1, total: 4 }, { name: 'ECHO', type: 'digital_io', side: 'top', idx: 2, total: 4 }, { name: 'GND', type: 'ground', side: 'top', idx: 3, total: 4 }] },
+          { id: 'btn', name: '轻触按键', kind: 'button', x: 695, y: 392, w: 160, h: 86, pins: [{ name: 'SIG', type: 'digital_io', side: 'top', idx: 0, total: 2 }, { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 2 }] }
+        ],
+        questions: [
+          { text: '请找到【超声波测距】的电源正极引脚 VCC 并点击它', compId: 'ultra', pin: 'VCC' },
+          { text: '请找到【轻触按键】的接地引脚 GND 并点击它', compId: 'btn', pin: 'GND' },
+          { text: '请找到【超声波测距】的发射信号引脚 TRIG 并点击它', compId: 'ultra', pin: 'TRIG' },
+          { text: '请找到【指示灯 3（绿）】的正极引脚 + 并点击它', compId: 'led_3', pin: '+' },
+          { text: '请找到【Arduino Nano 主控】的模拟引脚 A1 并点击它', compId: 'mcu', pin: 'A1' },
+          { text: '请找到【Arduino Nano 主控】的数字引脚 D6 并点击它', compId: 'mcu', pin: 'D6' }
+        ]
+      }
+    };
+
+    /** 任务 2 元件库：8 项实验核心元件精细拟真素材 + 16 项程序化干扰项（共 24 项） */
+    const REAL_EXPERIMENT_LIBRARY = [
+      { id: 'ldr', name: '光敏传感器', kind: 'ldr', isRealAsset: true, pins: [{ name: 'VCC', type: 'power' }, { name: 'GND', type: 'ground' }, { name: 'AO', type: 'analog_io' }] },
+      { id: 'led_r', name: '红灯 LED', kind: 'led', color: '#ef4444', isRealAsset: true, pins: [{ name: '+', type: 'digital_io' }, { name: '-', type: 'ground' }] },
+      { id: 'led_g', name: '绿灯 LED', kind: 'led', color: '#22c55e', isRealAsset: true, pins: [{ name: '+', type: 'digital_io' }, { name: '-', type: 'ground' }] },
+      { id: 'led_y', name: '黄灯 LED', kind: 'led', color: '#eab308', isRealAsset: true, pins: [{ name: '+', type: 'digital_io' }, { name: '-', type: 'ground' }] },
+      { id: 'led_b', name: '蓝灯 LED', kind: 'led', color: '#3b82f6', isRealAsset: true, pins: [{ name: '+', type: 'digital_io' }, { name: '-', type: 'ground' }] },
+      { id: 'ultra', name: '超声波测距', kind: 'ultrasonic', isRealAsset: true, pins: [{ name: 'VCC', type: 'power' }, { name: 'TRIG', type: 'digital_io' }, { name: 'GND', type: 'ground' }] },
+      { id: 'btn', name: '轻触按键', kind: 'button', isRealAsset: true, pins: [{ name: 'SIG', type: 'digital_io' }, { name: 'GND', type: 'ground' }] },
+      { id: 'buz', name: '有源蜂鸣器', kind: 'buzzer', isRealAsset: true, pins: [{ name: 'SIG', type: 'digital_io' }, { name: 'GND', type: 'ground' }] }
+    ];
+
+    const PROCEDURAL_DISTRACTORS = [
+      ['dht11', '温湿度 DHT11', ['VCC', 'DATA', 'GND']],
+      ['servo', '小舵机 SG90', ['VCC', 'PWM', 'GND']],
+      ['oled', 'OLED 显示屏', ['VCC', 'GND', 'SCL', 'SDA']],
+      ['ir_obs', '红外避障模块', ['VCC', 'OUT', 'GND']],
+      ['pot', '旋转电位器', ['VCC', 'AO', 'GND']],
+      ['sound', '声音传感器', ['VCC', 'DO', 'GND']],
+      ['relay', '单路继电器', ['VCC', 'IN', 'GND']],
+      ['motor', '直流小马达', ['M+', 'M-']],
+      ['joystick', '双轴摇杆模块', ['VCC', 'VRX', 'VRY', 'GND']],
+      ['seg7', '数码管显示', ['VCC', 'CLK', 'DIO', 'GND']],
+      ['touch', '电容触摸模块', ['VCC', 'IO', 'GND']],
+      ['tilt', '倾斜开关模块', ['VCC', 'DO', 'GND']],
+      ['flame', '火焰传感器', ['VCC', 'AO', 'GND']],
+      ['gas', '烟雾气体模块', ['VCC', 'AO', 'GND']],
+      ['ir_recv', '红外接收头', ['VCC', 'DAT', 'GND']],
+      ['vib', '震动马达模块', ['VCC', 'IN', 'GND']]
+    ].map(([id, name, pinNames], i) => ({
+      id, name, kind: 'procedural', seed: i, isRealAsset: false,
+      pins: pinNames.map((n) => ({ name: n, type: n === 'VCC' ? 'power' : n === 'GND' ? 'ground' : 'digital_io' }))
+    }));
+
+    function renderLibraryThumbSvg(item) {
+      if (item.isRealAsset) {
+        if (item.kind === 'led') {
+          return `<svg viewBox="0 0 60 40" width="42" height="32">
+            <rect x="12" y="5" width="36" height="24" rx="5" fill="#1e293b" stroke="#475569"/>
+            <circle cx="30" cy="17" r="10" fill="${item.color}" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+            <circle cx="27" cy="14" r="3" fill="rgba(255,255,255,0.45)"/>
+            <line x1="22" y1="29" x2="22" y2="37" stroke="#cbd5e1" stroke-width="2.2"/>
+            <line x1="38" y1="29" x2="38" y2="37" stroke="#cbd5e1" stroke-width="2.2"/>
+          </svg>`;
+        }
+        if (item.kind === 'ldr') {
+          return `<svg viewBox="0 0 60 40" width="42" height="32">
+            <rect x="4" y="6" width="52" height="28" rx="4" fill="#14532d" stroke="#22c55e" stroke-opacity="0.4"/>
+            <circle cx="20" cy="20" r="10" fill="#d97706" stroke="#fde68a" stroke-width="1.4"/>
+            <path d="M 14 18 Q 20 14 26 18 Q 20 22 14 24" fill="none" stroke="#fef3c7" stroke-width="1.6"/>
+            <rect x="36" y="13" width="12" height="12" rx="2" fill="#2563eb"/>
+          </svg>`;
+        }
+        if (item.kind === 'ultrasonic') {
+          return `<svg viewBox="0 0 60 40" width="42" height="32">
+            <rect x="4" y="6" width="52" height="28" rx="4" fill="#1d4ed8"/>
+            <circle cx="19" cy="20" r="10" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
+            <circle cx="19" cy="20" r="6" fill="#334155"/>
+            <circle cx="41" cy="20" r="10" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/>
+            <circle cx="41" cy="20" r="6" fill="#334155"/>
+          </svg>`;
+        }
+        if (item.kind === 'buzzer') {
+          return `<svg viewBox="0 0 60 40" width="42" height="32">
+            <rect x="8" y="5" width="44" height="30" rx="4" fill="#0f172a"/>
+            <circle cx="30" cy="20" r="12" fill="#1f2937" stroke="#64748b" stroke-width="1.8"/>
+            <circle cx="30" cy="20" r="4" fill="#94a3b8"/>
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 60 40" width="42" height="32">
+          <rect x="10" y="6" width="40" height="28" rx="4" fill="#334155"/>
+          <rect x="19" y="10" width="22" height="20" rx="3" fill="#cbd5e1"/>
+          <circle cx="30" cy="20" r="6.5" fill="#dc2626"/>
+        </svg>`;
+      }
+      const pcbPalette = ['#0f4c5c', '#1e3a8a', '#14532d', '#4c1d95', '#7f1d1d', '#334155'];
+      const pcb = pcbPalette[item.seed % pcbPalette.length];
+      const nPins = Math.min(4, item.pins.length);
+      const pinDots = Array.from({ length: nPins }, (_, k) => {
+        const px = 16 + k * (28 / Math.max(1, nPins - 1));
+        return `<circle cx="${px.toFixed(1)}" cy="31" r="2" fill="#facc15"/>`;
+      }).join('');
+      const sv = item.seed % 3;
+      const bodyDetail = sv === 0
+        ? `<rect x="18" y="12" width="24" height="12" rx="2" fill="#0f172a" stroke="#64748b"/>`
+        : sv === 1
+          ? `<circle cx="30" cy="18" r="7" fill="#475569" stroke="#cbd5e1" stroke-width="1.2"/>`
+          : `<rect x="14" y="12" width="12" height="12" rx="2" fill="#0f172a"/><rect x="32" y="12" width="14" height="12" rx="2" fill="#cbd5e1"/>`;
+      return `<svg viewBox="0 0 60 40" width="42" height="32">
+        <rect x="5" y="6" width="50" height="28" rx="4" fill="${pcb}" stroke="rgba(255,255,255,0.22)"/>
+        ${bodyDetail}${pinDots}
+      </svg>`;
+    }
+
+    function buildLibraryListForPaper(paper) {
+      const reqIds = TASK2_PAPERS[paper].requiredModules.map((m) => m.id);
+      const reqItems = reqIds.map((id) => REAL_EXPERIMENT_LIBRARY.find((x) => x.id === id));
+      const pool = [...PROCEDURAL_DISTRACTORS, ...REAL_EXPERIMENT_LIBRARY.filter((x) => !reqIds.includes(x.id))];
+      const merged = [...pool];
+      merged.splice(4, 0, reqItems[0]);
+      merged.splice(11, 0, reqItems[1]);
+      merged.splice(18, 0, reqItems[2]);
+      return merged;
+    }
+
+    /** 任务 2 双题卷（逻辑画布 900x520） */
+    const TASK2_PAPERS = {
+      1: {
+        title: '搭建「光控双灯提醒器」（3 个外设，7 条线）',
+        mcuPins: [
+          { name: '5V', type: 'power', side: 'top', idx: 0, total: 4 },
+          { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 4 },
+          { name: 'D2', type: 'digital_io', side: 'top', idx: 2, total: 4 },
+          { name: 'D3', type: 'digital_io', side: 'top', idx: 3, total: 4 },
+          { name: 'A0', type: 'analog_io', side: 'bottom', idx: 0, total: 2 },
+          { name: 'GND', pinKey: 'GND_B', type: 'ground', side: 'bottom', idx: 1, total: 2 }
+        ],
+        requiredModules: [
+          {
+            id: 'ldr', name: '光敏传感器', slot: { x: 130, y: 360, w: 170, h: 76, pinSide: 'top' },
+            pins: [
+              { name: 'VCC', type: 'power', aliases: ['VCC', '5V', 'V+', '+'] },
+              { name: 'GND', type: 'ground', aliases: ['GND', 'G', '-'] },
+              { name: 'AO', type: 'analog_io', aliases: ['AO', 'A0', 'OUT', 'SIG'] }
+            ]
+          },
+          {
+            id: 'led_r', name: '红灯 LED', slot: { x: 145, y: 58, w: 150, h: 66, pinSide: 'bottom' },
+            pins: [
+              { name: '+', type: 'digital_io', aliases: ['+', 'V+', 'SIG', 'IN', 'LED+'] },
+              { name: '-', type: 'ground', aliases: ['-', 'GND', 'G', 'LED-'] }
+            ]
+          },
+          {
+            id: 'led_g', name: '绿灯 LED', slot: { x: 605, y: 58, w: 150, h: 66, pinSide: 'bottom' },
+            pins: [
+              { name: '+', type: 'digital_io', aliases: ['+', 'V+', 'SIG', 'IN', 'LED+'] },
+              { name: '-', type: 'ground', aliases: ['-', 'GND', 'G', 'LED-'] }
+            ]
+          }
+        ],
+        targetWires: [
+          { label: '光敏传感器 VCC ↔ 主控 5V', a: ['ldr', 'VCC'], b: ['mcu', '5V'] },
+          { label: '光敏传感器 GND ↔ 主控 GND', a: ['ldr', 'GND'], b: ['mcu', 'GND'] },
+          { label: '光敏传感器 AO ↔ 主控 A0', a: ['ldr', 'AO'], b: ['mcu', 'A0'] },
+          { label: '红灯 LED (+) ↔ 主控 D2', a: ['led_r', '+'], b: ['mcu', 'D2'] },
+          { label: '红灯 LED (-) ↔ 主控 GND', a: ['led_r', '-'], b: ['mcu', 'GND'] },
+          { label: '绿灯 LED (+) ↔ 主控 D3', a: ['led_g', '+'], b: ['mcu', 'D3'] },
+          { label: '绿灯 LED (-) ↔ 主控 GND', a: ['led_g', '-'], b: ['mcu', 'GND'] }
+        ]
+      },
+      2: {
+        title: '搭建「感应灯光报警器」（3 个外设，7 条线）',
+        mcuPins: [
+          { name: '5V', type: 'power', side: 'top', idx: 0, total: 4 },
+          { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 4 },
+          { name: 'D4', type: 'digital_io', side: 'top', idx: 2, total: 4 },
+          { name: 'D5', type: 'digital_io', side: 'top', idx: 3, total: 4 },
+          { name: 'D6', type: 'digital_io', side: 'bottom', idx: 0, total: 2 },
+          { name: 'GND', pinKey: 'GND_B', type: 'ground', side: 'bottom', idx: 1, total: 2 }
+        ],
+        requiredModules: [
+          {
+            id: 'ultra', name: '超声波测距', slot: { x: 130, y: 360, w: 175, h: 76, pinSide: 'top' },
+            pins: [
+              { name: 'VCC', type: 'power', aliases: ['VCC', '5V', 'V+', '+'] },
+              { name: 'TRIG', type: 'digital_io', aliases: ['TRIG', 'SIG', 'OUT'] },
+              { name: 'GND', type: 'ground', aliases: ['GND', 'G', '-'] }
+            ]
+          },
+          {
+            id: 'led_y', name: '黄灯 LED', slot: { x: 145, y: 58, w: 150, h: 66, pinSide: 'bottom' },
+            pins: [
+              { name: '+', type: 'digital_io', aliases: ['+', 'V+', 'SIG', 'IN'] },
+              { name: '-', type: 'ground', aliases: ['-', 'GND', 'G'] }
+            ]
+          },
+          {
+            id: 'btn', name: '轻触按键', slot: { x: 605, y: 58, w: 150, h: 66, pinSide: 'bottom' },
+            pins: [
+              { name: 'SIG', type: 'digital_io', aliases: ['SIG', 'OUT', 'S', '+'] },
+              { name: 'GND', type: 'ground', aliases: ['GND', 'G', '-'] }
+            ]
+          }
+        ],
+        targetWires: [
+          { label: '超声波测距 VCC ↔ 主控 5V', a: ['ultra', 'VCC'], b: ['mcu', '5V'] },
+          { label: '超声波测距 TRIG ↔ 主控 D4', a: ['ultra', 'TRIG'], b: ['mcu', 'D4'] },
+          { label: '超声波测距 GND ↔ 主控 GND', a: ['ultra', 'GND'], b: ['mcu', 'GND'] },
+          { label: '黄灯 LED (+) ↔ 主控 D5', a: ['led_y', '+'], b: ['mcu', 'D5'] },
+          { label: '黄灯 LED (-) ↔ 主控 GND', a: ['led_y', '-'], b: ['mcu', 'GND'] },
+          { label: '轻触按键 SIG ↔ 主控 D6', a: ['btn', 'SIG'], b: ['mcu', 'D6'] },
+          { label: '轻触按键 GND ↔ 主控 GND', a: ['btn', 'GND'], b: ['mcu', 'GND'] }
+        ]
+      }
+    };
+
+    /** 任务 3 双题卷（逻辑画布 1120x560，留出充裕走线与胶囊空间） */
+    function createTask3Paper(paper) {
+      const isP1 = paper === 1;
+      const comps = isP1
+        ? [
+            {
+              id: 'mcu', name: 'Arduino UNO 主控', x: 370, y: 228, w: 380, h: 96,
+              pins: [
+                { name: '5V', type: 'power', side: 'top', idx: 0, total: 9 },
+                { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 9 },
+                { name: 'D2', type: 'digital_io', side: 'top', idx: 2, total: 9 },
+                { name: 'D3', type: 'digital_io', side: 'top', idx: 3, total: 9 },
+                { name: 'D4', type: 'digital_io', side: 'top', idx: 4, total: 9 },
+                { name: 'D5', type: 'digital_io', side: 'top', idx: 5, total: 9 },
+                { name: 'D8', type: 'digital_io', side: 'top', idx: 6, total: 9 },
+                { name: 'D9', type: 'digital_io', side: 'top', idx: 7, total: 9 },
+                { name: 'D10', type: 'digital_io', side: 'top', idx: 8, total: 9 },
+                { name: 'A0', type: 'analog_io', side: 'bottom', idx: 0, total: 6 },
+                { name: 'A1', type: 'analog_io', side: 'bottom', idx: 1, total: 6 },
+                { name: 'D6', type: 'digital_io', side: 'bottom', idx: 2, total: 6 },
+                { name: 'D7', type: 'digital_io', side: 'bottom', idx: 3, total: 6 },
+                { name: 'D11', type: 'digital_io', side: 'bottom', idx: 4, total: 6 },
+                { name: 'GND2', display: 'GND', type: 'ground', side: 'bottom', idx: 5, total: 6 }
+              ]
+            },
+            { id: 'led_r', name: '红灯 LED', x: 80, y: 34, w: 148, h: 54, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+            { id: 'led_y', name: '黄灯 LED', x: 325, y: 34, w: 148, h: 54, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+            { id: 'led_g', name: '绿灯 LED', x: 645, y: 34, w: 148, h: 54, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+            { id: 'led_b', name: '蓝灯 LED', x: 890, y: 34, w: 148, h: 54, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+            { id: 'ldr', name: '光敏传感器', x: 80, y: 446, w: 190, h: 58, pins: [{ name: 'VCC', type: 'power', side: 'top', idx: 0, total: 3 }, { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 3 }, { name: 'AO', type: 'analog_io', side: 'top', idx: 2, total: 3 }] },
+            { id: 'sw', name: '主控按键', x: 475, y: 446, w: 165, h: 58, pins: [{ name: 'SIG', type: 'digital_io', side: 'top', idx: 0, total: 2 }, { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 2 }] },
+            { id: 'buz', name: '有源蜂鸣器', x: 850, y: 446, w: 185, h: 58, pins: [{ name: 'VCC', type: 'power', side: 'top', idx: 0, total: 3 }, { name: 'SIG', type: 'digital_io', side: 'top', idx: 1, total: 3 }, { name: 'GND', type: 'ground', side: 'top', idx: 2, total: 3 }] }
+          ]
+        : [
+            {
+              id: 'mcu', name: 'Arduino Nano 主控', x: 370, y: 228, w: 380, h: 96,
+              pins: [
+                { name: '5V', type: 'power', side: 'top', idx: 0, total: 9 },
+                { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 9 },
+                { name: 'D2', type: 'digital_io', side: 'top', idx: 2, total: 9 },
+                { name: 'D3', type: 'digital_io', side: 'top', idx: 3, total: 9 },
+                { name: 'D4', type: 'digital_io', side: 'top', idx: 4, total: 9 },
+                { name: 'D5', type: 'digital_io', side: 'top', idx: 5, total: 9 },
+                { name: 'D8', type: 'digital_io', side: 'top', idx: 6, total: 9 },
+                { name: 'D9', type: 'digital_io', side: 'top', idx: 7, total: 9 },
+                { name: 'D10', type: 'digital_io', side: 'top', idx: 8, total: 9 },
+                { name: 'D6', type: 'digital_io', side: 'bottom', idx: 0, total: 6 },
+                { name: 'D7', type: 'digital_io', side: 'bottom', idx: 1, total: 6 },
+                { name: 'A0', type: 'analog_io', side: 'bottom', idx: 2, total: 6 },
+                { name: 'A1', type: 'analog_io', side: 'bottom', idx: 3, total: 6 },
+                { name: 'D11', type: 'digital_io', side: 'bottom', idx: 4, total: 6 },
+                { name: 'GND2', display: 'GND', type: 'ground', side: 'bottom', idx: 5, total: 6 }
+              ]
+            },
+            { id: 'led_1', name: '指示灯 1（红）', x: 80, y: 34, w: 148, h: 54, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+            { id: 'led_2', name: '指示灯 2（橙）', x: 325, y: 34, w: 148, h: 54, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+            { id: 'led_3', name: '指示灯 3（绿）', x: 645, y: 34, w: 148, h: 54, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+            { id: 'led_4', name: '指示灯 4（蓝）', x: 890, y: 34, w: 148, h: 54, pins: [{ name: '+', type: 'digital_io', side: 'bottom', idx: 0, total: 2 }, { name: '-', type: 'ground', side: 'bottom', idx: 1, total: 2 }] },
+            { id: 'ultra', name: '超声波测距', x: 70, y: 446, w: 215, h: 58, pins: [{ name: 'VCC', type: 'power', side: 'top', idx: 0, total: 4 }, { name: 'TRIG', type: 'digital_io', side: 'top', idx: 1, total: 4 }, { name: 'ECHO', type: 'digital_io', side: 'top', idx: 2, total: 4 }, { name: 'GND', type: 'ground', side: 'top', idx: 3, total: 4 }] },
+            { id: 'pot', name: '亮度旋钮', x: 475, y: 446, w: 165, h: 58, pins: [{ name: 'AO', type: 'analog_io', side: 'top', idx: 0, total: 2 }, { name: 'GND', type: 'ground', side: 'top', idx: 1, total: 2 }] },
+            { id: 'btn', name: '轻触按键', x: 850, y: 446, w: 185, h: 58, pins: [{ name: 'VCC', type: 'power', side: 'top', idx: 0, total: 3 }, { name: 'SIG', type: 'digital_io', side: 'top', idx: 1, total: 3 }, { name: 'GND', type: 'ground', side: 'top', idx: 2, total: 3 }] }
+          ];
+
+      const wires = isP1
+        ? [
+            { id: 'w1', src: ['led_r', '+'], tgt: ['mcu', 'D2'] },
+            { id: 'w2', src: ['led_r', '-'], tgt: ['mcu', 'GND'] },
+            { id: 'w3', src: ['led_y', '+'], tgt: ['mcu', 'D3'] },
+            { id: 'w4', src: ['led_y', '-'], tgt: ['mcu', 'GND'] },
+            { id: 'w5', src: ['led_g', '+'], tgt: ['mcu', 'D5'] },
+            { id: 'w6', src: ['led_g', '-'], tgt: ['mcu', 'GND'] },
+            { id: 'w7', src: ['led_b', '+'], tgt: ['mcu', 'D4'] },
+            { id: 'w8', src: ['led_b', '-'], tgt: ['mcu', 'GND'] },
+            { id: 'w9', src: ['ldr', 'VCC'], tgt: ['mcu', '5V'] },
+            { id: 'w10', src: ['ldr', 'GND'], tgt: ['mcu', 'GND2'] },
+            { id: 'w11', src: ['ldr', 'AO'], tgt: ['mcu', 'A0'] },
+            { id: 'w12', src: ['sw', 'SIG'], tgt: ['mcu', 'D6'] },
+            { id: 'w13', src: ['sw', 'GND'], tgt: ['mcu', 'GND2'] },
+            { id: 'w14', src: ['buz', 'VCC'], tgt: ['mcu', '5V'] },
+            { id: 'w15', src: ['buz', 'SIG'], tgt: ['mcu', 'D7'] },
+            { id: 'w16', src: ['buz', 'GND'], tgt: ['mcu', 'GND2'] }
+          ]
+        : [
+            { id: 'w1', src: ['led_1', '+'], tgt: ['mcu', 'D2'] },
+            { id: 'w2', src: ['led_1', '-'], tgt: ['mcu', 'GND'] },
+            { id: 'w3', src: ['led_2', '+'], tgt: ['mcu', 'D3'] },
+            { id: 'w4', src: ['led_2', '-'], tgt: ['mcu', 'GND'] },
+            { id: 'w5', src: ['led_3', '+'], tgt: ['mcu', 'D5'] },
+            { id: 'w6', src: ['led_3', '-'], tgt: ['mcu', 'GND'] },
+            { id: 'w7', src: ['led_4', '+'], tgt: ['mcu', 'D4'] },
+            { id: 'w8', src: ['led_4', '-'], tgt: ['mcu', 'GND'] },
+            { id: 'w9', src: ['ultra', 'VCC'], tgt: ['mcu', '5V'] },
+            { id: 'w10', src: ['ultra', 'TRIG'], tgt: ['mcu', 'D6'] },
+            { id: 'w11', src: ['ultra', 'ECHO'], tgt: ['mcu', 'D7'] },
+            { id: 'w12', src: ['ultra', 'GND'], tgt: ['mcu', 'GND2'] },
+            { id: 'w13', src: ['pot', 'AO'], tgt: ['mcu', 'A0'] },
+            { id: 'w14', src: ['pot', 'GND'], tgt: ['mcu', 'GND2'] },
+            { id: 'w15', src: ['btn', 'SIG'], tgt: ['mcu', 'D11'] },
+            { id: 'w16', src: ['btn', 'GND'], tgt: ['mcu', 'GND2'] }
+          ];
+
+      const tasks = isP1
+        ? [
+            { type: 'rewire', prompt: '找到【红灯 LED 的 +】连到主控 D2 的绿线，将其主控端改接到【D8】', wireId: 'w1', newTgtPin: 'D8' },
+            { type: 'rewire', prompt: '找到【光敏传感器 AO】连到主控 A0 的黄线，将其主控端改接到【A1】', wireId: 'w11', newTgtPin: 'A1' },
+            { type: 'rewire', prompt: '【绿灯 LED (+)】目前错接在主控 D5，请找到该导线并将主控端改接到【D9】', wireId: 'w5', newTgtPin: 'D9' },
+            { type: 'delete', prompt: '拆除【有源蜂鸣器】的【SIG 绿线】与【GND 黑线】（共 2 条，注意避免误删其他导线）', targetWireIds: ['w15', 'w16'] }
+          ]
+        : [
+            { type: 'rewire', prompt: '找到【指示灯 1（红）的 +】连到主控 D2 的绿线，将其主控端改接到【D8】', wireId: 'w1', newTgtPin: 'D8' },
+            { type: 'rewire', prompt: '找到【亮度旋钮 AO】连到主控 A0 的黄线，将其主控端改接到【A1】', wireId: 'w13', newTgtPin: 'A1' },
+            { type: 'rewire', prompt: '【指示灯 3（绿）的 +】目前错接在主控 D5，请找到该导线并将主控端改接到【D9】', wireId: 'w5', newTgtPin: 'D9' },
+            { type: 'delete', prompt: '拆除【轻触按键】的【SIG 绿线】与【GND 黑线】（共 2 条，注意避免误删其他导线）', targetWireIds: ['w15', 'w16'] }
+          ];
+
+      return { comps, wires, tasks };
+    }
+
+    // ==================== 全局实验状态 ====================
+    const state = {
+      pid: 'P01',
+      age: 10,
+      grade: 4,
+      groupNo: 1,
+      priorAnswers: { pq1: 0, pq2: 0, pq3: 0 },
+      customMode: false,
+      schedule: [],
+      periodIdx: 0,
+      startedAt: null,
+      stageStartedAt: null,
+      stageName: '准备',
+      timerHandle: null,
+      restHandle: null,
+      activeResizeFn: null,
+      results: { A: null, B: null, custom: null },
+      currentPeriodData: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    window.addEventListener('resize', () => {
+      if (typeof state.activeResizeFn === 'function') state.activeResizeFn();
+    });
+
+    function showToast(msg, type = '') {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (type ? ' ' + type : '');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = 'toast'; }, 2400);
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach((p) => p.classList.remove('active'));
+      $(pageId).classList.add('active');
+      const toast = $('toast');
+      if (toast) { clearTimeout(toast._t); toast.className = 'toast'; }
+    }
+
+    function updateTopSteps(activeKey) {
+      const order = ['setup', 'p1', 'rest', 'p2', 'done'];
+      const activeIdx = order.indexOf(activeKey);
+      document.querySelectorAll('#top-steps .step-chip').forEach((chip) => {
+        const idx = order.indexOf(chip.dataset.step);
+        chip.classList.remove('active', 'done');
+        if (idx < activeIdx) chip.classList.add('done');
+        else if (idx === activeIdx) chip.classList.add('active');
+      });
+    }
+
+    /** 阶段独立计时器：进入新阶段自动清零重计 */
+    function startStageTimer(stageLabel) {
+      if (!state.startedAt) state.startedAt = Date.now();
+      state.stageName = stageLabel || '计时中';
+      state.stageStartedAt = Date.now();
+      clearInterval(state.timerHandle);
+      $('top-timer-stage').textContent = state.stageName;
+      $('top-timer').textContent = '00:00';
+      state.timerHandle = setInterval(() => {
+        const sec = Math.max(0, Math.floor((Date.now() - state.stageStartedAt) / 1000));
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        $('top-timer').textContent = `${mm}:${ss}`;
+      }, 250);
+    }
+
+    function stopStageTimer(label = '准备', clockText = '00:00') {
+      clearInterval(state.timerHandle);
+      state.timerHandle = null;
+      $('top-timer-stage').textContent = label;
+      $('top-timer').textContent = clockText;
+    }
+
+    function renderProgressBars(containerId, total, currentIdx) {
+      const el = $(containerId);
+      if (!el) return;
+      el.innerHTML = Array.from({ length: total }, (_, i) => {
+        const cls = i < currentIdx ? 'done' : i === currentIdx ? 'curr' : '';
+        return `<div class="step-dot-bar ${cls}"></div>`;
+      }).join('');
+    }
+
+    /** 自适应等比高清 Canvas 视口工具（支持任意屏幕尺寸铺满无滚动、精确反算逻辑坐标） */
+    function createResponsiveCanvasViewport(canvas, wrapEl, logicalW, logicalH) {
+      const vp = { scale: 1, offX: 0, offY: 0, cssW: logicalW, cssH: logicalH, dpr: 1 };
+      function syncSize() {
+        const rect = wrapEl.getBoundingClientRect();
+        const cssW = Math.max(300, Math.floor(rect.width));
+        const cssH = Math.max(240, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+        const sx = cssW / logicalW;
+        const sy = cssH / logicalH;
+        vp.scale = Math.min(sx, sy);
+        vp.offX = (cssW - logicalW * vp.scale) / 2;
+        vp.offY = (cssH - logicalH * vp.scale) / 2;
+        vp.cssW = cssW;
+        vp.cssH = cssH;
+        vp.dpr = dpr;
+      }
+      function beginDraw(ctx) {
+        ctx.setTransform(vp.dpr, 0, 0, vp.dpr, 0, 0);
+        ctx.clearRect(0, 0, vp.cssW, vp.cssH);
+        ctx.save();
+        ctx.translate(vp.offX, vp.offY);
+        ctx.scale(vp.scale, vp.scale);
+      }
+      function endDraw(ctx) {
+        ctx.restore();
+      }
+      function toLogical(e) {
+        const rect = canvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        return {
+          x: (sx - vp.offX) / vp.scale,
+          y: (sy - vp.offY) / vp.scale
+        };
+      }
+      syncSize();
+      return { vp, syncSize, beginDraw, endDraw, toLogical };
+    }
+
+    /**
+     * 绘制与 Fast Hardware v0.3.0 一致的圆角胶囊引脚标签：
+     * - normal 模式：高可读白底 + 语义色描边圆角胶囊（置顶于导线之上，绝不被走线划穿）；
+     * - active 模式：实心语义色底 + 白色粗描边 + 轻阴影 + 纯白粗体字高亮大胶囊。
+     */
+    function drawPinCapsule(ctx, x, y, text, color, side, mode = 'normal', dimmed = false) {
+      const isActive = mode === 'active';
+      const fillBase = color === '#d99b00' ? '#c28800' : color;
+      ctx.save();
+      if (dimmed && !isActive) ctx.globalAlpha = 0.24;
+
+      ctx.font = isActive
+        ? '700 11px "Microsoft YaHei", "Segoe UI", sans-serif'
+        : '700 10px "Microsoft YaHei", "Segoe UI", sans-serif';
+      const tw = ctx.measureText(text).width;
+      const pillW = Math.max(isActive ? 26 : 22, tw + (isActive ? 13 : 10));
+      const pillH = isActive ? 18 : 16;
+      const offset = isActive ? 19 : 17;
+      const cy = side === 'top' ? y - offset : y + offset;
+
+      if (isActive) {
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.28)';
+        ctx.shadowBlur = 6;
+      }
+      roundRectPath(ctx, x - pillW / 2, cy - pillH / 2, pillW, pillH, pillH / 2);
+      ctx.fillStyle = isActive ? fillBase : '#ffffff';
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = isActive ? '#ffffff' : fillBase;
+      ctx.lineWidth = isActive ? 2 : 1.4;
+      ctx.stroke();
+
+      ctx.fillStyle = isActive ? '#ffffff' : '#0f172a';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, x, cy + 0.5);
+      ctx.restore();
+    }
+
+    function calcPriorScore() {
+      return (state.priorAnswers.pq1 || 0) + (state.priorAnswers.pq2 || 0) + (state.priorAnswers.pq3 || 0);
+    }
+    function avg(arr) {
+      const nums = arr.filter((n) => typeof n === 'number' && !Number.isNaN(n));
+      return nums.length ? Number((nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(2)) : '';
+    }
+    function round2(n) { return typeof n === 'number' ? Number(n.toFixed(2)) : ''; }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify({
+          pid: state.pid, age: state.age, grade: state.grade, groupNo: state.groupNo,
+          priorAnswers: state.priorAnswers, results: state.results, periodIdx: state.periodIdx,
+          savedAt: new Date().toISOString()
+        }));
+      } catch (_) {}
+    }
+    function getHistoryRecords() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]'); } catch (_) { return []; }
+    }
+    function refreshHistoryBar() {
+      const list = getHistoryRecords();
+      $('history-count').textContent = String(list.length);
+      $('history-pids').textContent = list.length ? `（${list.map((r) => r.pid).join('、')}）` : '';
+      $('btn-export-all-csv').disabled = list.length === 0;
+      $('btn-clear-history').disabled = list.length === 0;
+    }
+
+    // ==================== 首页配置初始化 ====================
+    function renderSetupPage() {
+      const gc = $('group-cards');
+      gc.innerHTML = '';
+      [1, 2, 3, 4].forEach((g) => {
+        const plan = GROUP_PLANS[g];
+        const p1 = plan.periods[0], p2 = plan.periods[1];
+        const div = document.createElement('div');
+        div.className = 'group-card' + (state.groupNo === g ? ' selected' : '');
+        div.dataset.group = String(g);
+        div.innerHTML = `
+          <div class="group-card-head">
+            <span>${plan.name}（5人）</span>
+            <span style="font-size:11px;color:var(--muted);font-weight:600;">${plan.pids}</span>
+          </div>
+          <div class="group-card-flow">
+            先测：<span class="${p1.scheme === 'A' ? 'tag-a' : 'tag-b'}">方案${p1.scheme === 'A' ? '甲(拟真)' : '乙(v0.3.0)'}</span> + 题卷${p1.paper === 1 ? '一' : '二'}<br/>
+            再测：<span class="${p2.scheme === 'A' ? 'tag-a' : 'tag-b'}">方案${p2.scheme === 'A' ? '甲(拟真)' : '乙(v0.3.0)'}</span> + 题卷${p2.paper === 1 ? '一' : '二'}
+          </div>
+        `;
+        div.addEventListener('click', () => { state.groupNo = g; renderSetupPage(); });
+        gc.appendChild(div);
+      });
+
+      const pqWrap = $('prior-questions');
+      pqWrap.innerHTML = '';
+      PRIOR_QUESTIONS.forEach((pq) => {
+        const box = document.createElement('div');
+        box.className = 'prior-q';
+        box.innerHTML = `<div class="prior-q-title">${pq.title}</div><div class="radio-pills"></div>`;
+        const pills = box.querySelector('.radio-pills');
+        pq.options.forEach((opt) => {
+          const sp = document.createElement('span');
+          sp.className = 'radio-pill' + (state.priorAnswers[pq.id] === opt.score ? ' selected' : '');
+          sp.textContent = opt.label;
+          sp.addEventListener('click', () => {
+            state.priorAnswers[pq.id] = opt.score;
+            $('prior-score-display').textContent = String(calcPriorScore());
+            renderSetupPage();
+          });
+          pills.appendChild(sp);
+        });
+        pqWrap.appendChild(box);
+      });
+      $('prior-score-display').textContent = String(calcPriorScore());
+      refreshHistoryBar();
+
+      try {
+        const draft = JSON.parse(localStorage.getItem(STORAGE_DRAFT_KEY) || 'null');
+        $('btn-resume-draft').style.display = draft && draft.results && (draft.results.A || draft.results.B) ? 'inline-flex' : 'none';
+      } catch (_) {}
+    }
+
+    function inferGroupFromPidNumber(num) {
+      if (!num || num < 1) return 1;
+      return (Math.floor((num - 1) / 5) % 4) + 1;
+    }
+
+    $('inp-pid').addEventListener('input', (e) => {
+      state.pid = e.target.value.trim().toUpperCase() || 'P01';
+      const m = state.pid.match(/(\d+)/);
+      if (m) {
+        const num = parseInt(m[1], 10);
+        if (num >= 1) { state.groupNo = inferGroupFromPidNumber(num); renderSetupPage(); }
+      }
+    });
+    $('inp-age').addEventListener('input', (e) => {
+      const v = parseInt(e.target.value, 10);
+      if (!Number.isNaN(v) && v > 0) state.age = v;
+    });
+    $('inp-grade').addEventListener('change', (e) => { state.grade = Number(e.target.value); });
+    $('chk-custom-mode').addEventListener('change', (e) => {
+      state.customMode = e.target.checked;
+      $('custom-switches').style.display = e.target.checked ? 'block' : 'none';
+    });
+
+    $('btn-start-exp').addEventListener('click', () => {
+      state.pid = ($('inp-pid').value.trim().toUpperCase()) || 'P01';
+      const parsedAge = parseInt($('inp-age').value, 10);
+      if (Number.isNaN(parsedAge) || parsedAge < 5 || parsedAge > 99) {
+        showToast('请输入有效的年龄数字（如 10）', 'err');
+        $('inp-age').focus();
+        return;
+      }
+      state.age = parsedAge;
+      state.grade = Number($('inp-grade').value);
+      state.results = { A: null, B: null, custom: null };
+      state.periodIdx = 0;
+
+      state.schedule = state.customMode
+        ? [{ scheme: 'custom', paper: Number($('sw-paper').value), swA: $('sw-a').checked ? 1 : 0, swB: $('sw-b').checked ? 1 : 0, swC: $('sw-c').checked ? 1 : 0 }]
+        : GROUP_PLANS[state.groupNo].periods.map((p) => ({ ...p }));
+
+      $('top-pid-label').textContent = `被试 ${state.pid}`;
+      $('top-version-badge').textContent = '操作练习';
+      state.startedAt = Date.now();
+      startStageTimer('操作练习');
+      initWarmup();
+      showPage('page-warmup');
+    });
+
+    $('btn-resume-draft').addEventListener('click', () => {
+      try {
+        const draft = JSON.parse(localStorage.getItem(STORAGE_DRAFT_KEY) || 'null');
+        if (!draft) return;
+        Object.assign(state, {
+          pid: draft.pid, age: draft.age, grade: draft.grade, groupNo: draft.groupNo,
+          priorAnswers: draft.priorAnswers || { pq1: 0, pq2: 0, pq3: 0 },
+          results: draft.results || { A: null, B: null, custom: null },
+          schedule: GROUP_PLANS[draft.groupNo].periods.map((p) => ({ ...p })),
+          periodIdx: 1
+        });
+        $('top-pid-label').textContent = `被试 ${state.pid}`;
+        state.startedAt = Date.now();
+        startPeriod(1);
+        showToast('已恢复第 2 套方案断点', 'ok');
+      } catch (_) {}
+    });
+
+    // ==================== 测试前鼠标拖拽练习 ====================
+    function initWarmup() {
+      let connected = false;
+      let dragging = false;
+      const svg = $('warmup-svg');
+      const tempLine = $('warmup-temp-line');
+      const finalLine = $('warmup-line');
+      const targetHalo = $('warmup-b-halo');
+
+      finalLine.setAttribute('opacity', '0');
+      tempLine.setAttribute('opacity', '0');
+      targetHalo.setAttribute('opacity', '0');
+      $('btn-begin-period1').disabled = true;
+      $('warmup-status').textContent = '请按住左侧「起点」蓝色圆点并向右拖动至「终点」绿色圆点后松开';
+
+      const toSvgPos = (e) => {
+        const rect = svg.getBoundingClientRect();
+        return { x: ((e.clientX - rect.left) / rect.width) * 460, y: ((e.clientY - rect.top) / rect.height) * 110 };
+      };
+      const isNearStart = (p) => Math.hypot(p.x - 95, p.y - 55) <= 28;
+      const isNearEnd = (p) => Math.hypot(p.x - 365, p.y - 55) <= 30;
+
+      svg.onpointerdown = (e) => {
+        if (connected) return;
+        const p = toSvgPos(e);
+        if (!isNearStart(p)) return;
+        dragging = true;
+        tempLine.setAttribute('x1', '95'); tempLine.setAttribute('y1', '55');
+        tempLine.setAttribute('x2', String(p.x)); tempLine.setAttribute('y2', String(p.y));
+        tempLine.setAttribute('opacity', '1');
+        $('warmup-status').textContent = '请保持按住状态，拖动至右侧「终点」绿色圆点后松开';
+        e.preventDefault();
+      };
+      window.onpointermove = (e) => {
+        if (!dragging || connected) return;
+        const p = toSvgPos(e);
+        const snap = isNearEnd(p);
+        tempLine.setAttribute('x2', String(snap ? 365 : p.x));
+        tempLine.setAttribute('y2', String(snap ? 55 : p.y));
+        targetHalo.setAttribute('opacity', snap ? '1' : '0');
+      };
+      window.onpointerup = (e) => {
+        if (!dragging || connected) return;
+        dragging = false;
+        const p = toSvgPos(e);
+        tempLine.setAttribute('opacity', '0');
+        targetHalo.setAttribute('opacity', '0');
+        if (isNearEnd(p)) {
+          connected = true;
+          finalLine.setAttribute('opacity', '1');
+          $('warmup-status').textContent = '连线练习已完成，请点击下方按钮进入正式测试。';
+          $('btn-begin-period1').disabled = false;
+          showToast('连线练习完成', 'ok');
+        } else {
+          $('warmup-status').textContent = '未拖至目标圆点，请按住左侧圆点持续拖动至右侧圆点后松开';
+        }
+      };
+    }
+
+    $('btn-begin-period1').addEventListener('click', () => {
+      window.onpointermove = null;
+      window.onpointerup = null;
+      startPeriod(0);
+    });
+
+    // ==================== 启动一套测试方案 ====================
+    function startPeriod(idx) {
+      state.periodIdx = idx;
+      const cfg = state.schedule[idx];
+      state.currentPeriodData = {
+        scheme: cfg.scheme, paper: cfg.paper,
+        swA: cfg.swA, swB: cfg.swB, swC: cfg.swC,
+        t1: {}, t2: {}, t3: {}, scales: {}, quiz: {}
+      };
+      $('top-version-badge').textContent = idx === 0 ? '测验版本 Ⅰ' : '测验版本 Ⅱ';
+      updateTopSteps(idx === 0 ? 'p1' : 'p2');
+      startTask1(cfg);
+    }
+
+    // ==================== 任务 1：引脚识别 ====================
+    function calcSvgPinPos(comp, pin) {
+      const margin = 20;
+      const span = Math.max(24, comp.w - margin * 2);
+      const x = pin.total === 1 ? comp.x + comp.w / 2 : comp.x + margin + (span * pin.idx) / (pin.total - 1);
+      const y = pin.side === 'top' ? comp.y : comp.y + comp.h;
+      return { x, y };
+    }
+
+    function buildWokwiComponentSvg(comp) {
+      const { x, y, w, h, kind, name, color } = comp;
+      if (kind === 'uno' || kind === 'nano') {
+        const pcb = kind === 'uno' ? '#0b5c7a' : '#144e6e';
+        return `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${pcb}" stroke="#083344" stroke-width="2"/>
+          <rect x="${x - 10}" y="${y + 22}" width="26" height="36" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <rect x="${x - 6}" y="${y + 78}" width="22" height="24" rx="2" fill="#1e293b"/>
+          <rect x="${x + 76}" y="${y + 42}" width="96" height="34" rx="3" fill="#1f2937" stroke="#475569" stroke-width="1.2"/>
+          <circle cx="${x + 44}" cy="${y + 40}" r="8" fill="#cbd5e1" stroke="#64748b"/>
+          <circle cx="${x + 44}" cy="${y + 40}" r="4.5" fill="#dc2626"/>
+          <ellipse cx="${x + 58}" cy="${y + 84}" rx="12" ry="6" fill="#d1d5db" stroke="#64748b"/>
+          <rect x="${x + w - 58}" y="${y + 38}" width="34" height="44" rx="2" fill="#0f172a" stroke="#64748b"/>
+          <circle cx="${x + 16}" cy="${y + 12}" r="4" fill="#fbbf24" stroke="#92400e"/>
+          <circle cx="${x + w - 16}" cy="${y + h - 12}" r="4" fill="#fbbf24" stroke="#92400e"/>
+          <text x="${x + w / 2}" y="${y + 64}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e2e8f0" opacity="0.9">${name}</text>
+        `;
+      }
+      if (kind === 'led') {
+        return `
+          <rect x="${x + 16}" y="${y + 6}" width="${w - 32}" height="${h - 14}" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.4"/>
+          <circle cx="${x + w / 2}" cy="${y + 28}" r="18" fill="${color || '#ef4444'}" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2"/>
+          <circle cx="${x + w / 2 - 5}" cy="${y + 22}" r="5" fill="#ffffff" opacity="0.45"/>
+          <line x1="${x + 30}" y1="${y + h - 8}" x2="${x + 30}" y2="${y + h}" stroke="#cbd5e1" stroke-width="3"/>
+          <line x1="${x + w - 30}" y1="${y + h - 8}" x2="${x + w - 30}" y2="${y + h}" stroke="#cbd5e1" stroke-width="3"/>
+          <text x="${x + w / 2}" y="${y - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e2e8f0">${name}</text>
+        `;
+      }
+      if (kind === 'ldr') {
+        return `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#14532d" stroke="#052e16" stroke-width="2"/>
+          <circle cx="${x + 42}" cy="${y + 44}" r="22" fill="#d97706" stroke="#fde68a" stroke-width="2"/>
+          <path d="M ${x + 28} ${y + 38} Q ${x + 42} ${y + 30} ${x + 56} ${y + 38} Q ${x + 42} ${y + 46} ${x + 28} ${y + 52} Q ${x + 42} ${y + 58} ${x + 56} ${y + 52}" fill="none" stroke="#fef3c7" stroke-width="2.2"/>
+          <rect x="${x + 86}" y="${y + 24}" width="26" height="26" rx="3" fill="#2563eb" stroke="#93c5fd"/>
+          <circle cx="${x + 99}" cy="${y + 37}" r="6" fill="#e2e8f0"/>
+          <rect x="${x + 126}" y="${y + 30}" width="24" height="14" rx="2" fill="#1e293b"/>
+          <text x="${x + w / 2}" y="${y + h - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="#dcfce7">${name}</text>
+        `;
+      }
+      if (kind === 'ultrasonic') {
+        return `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"/>
+          <circle cx="${x + 48}" cy="${y + 46}" r="26" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+          <circle cx="${x + 48}" cy="${y + 46}" r="18" fill="#334155"/>
+          <circle cx="${x + w - 48}" cy="${y + 46}" r="26" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+          <circle cx="${x + w - 48}" cy="${y + 46}" r="18" fill="#334155"/>
+          <rect x="${x + w / 2 - 12}" y="${y + 24}" width="24" height="10" rx="4" fill="#e2e8f0"/>
+          <text x="${x + w / 2}" y="${y + h - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dbeafe">${name}</text>
+        `;
+      }
+      if (kind === 'buzzer') {
+        return `
+          <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+          <circle cx="${x + w / 2}" cy="${y + 44}" r="28" fill="#1f2937" stroke="#64748b" stroke-width="2.5"/>
+          <circle cx="${x + w / 2}" cy="${y + 44}" r="9" fill="#94a3b8"/>
+          <text x="${x + w / 2 + 18}" y="${y + 28}" font-size="13" font-weight="800" fill="#f87171">+</text>
+          <text x="${x + w / 2}" y="${y + h - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e2e8f0">${name}</text>
+        `;
+      }
+      return `
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#334155" stroke="#1e293b" stroke-width="2"/>
+        <rect x="${x + w / 2 - 24}" y="${y + 18}" width="48" height="44" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+        <circle cx="${x + w / 2}" cy="${y + 40}" r="15" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+        <text x="${x + w / 2}" y="${y + h - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f1f5f9">${name}</text>
+      `;
+    }
+
+    function startTask1(cfg) {
+      state.activeResizeFn = null;
+      showPage('page-task1');
+      startStageTimer('任务 1 · 引脚识别');
+      const paperData = TASK1_PAPERS[cfg.paper];
+      const isAbstract = cfg.swA === 1;
+      $('t1-circuit-name').textContent = paperData.title;
+      $('t1-stage-title').textContent = `任务 1 · ${paperData.title}画布`;
+      $('t1-stage-wrap').className = 'stage-wrap ' + (isAbstract ? 'abstract-theme' : 'wokwi-theme');
+
+      const svg = $('t1-svg');
+      svg.innerHTML = '';
+
+      let qIdx = 0, totalErr = 0, firstHits = 0, qHadErr = false;
+      const tStart = performance.now();
+      let qStart = tStart;
+      const perItemMs = [];
+
+      const updateQ = () => {
+        const q = paperData.questions[qIdx];
+        $('t1-prompt').textContent = q.text;
+        $('t1-counter').textContent = `第 ${qIdx + 1} / ${paperData.questions.length} 题`;
+        renderProgressBars('t1-progress-bars', paperData.questions.length, qIdx);
+      };
+
+      const frag = [];
+      paperData.components.forEach((comp) => {
+        if (isAbstract) {
+          frag.push(`
+            <g>
+              <rect x="${comp.x}" y="${comp.y}" width="${comp.w}" height="${comp.h}" rx="7" fill="#f0f0f0" stroke="#334155" stroke-width="2"/>
+              <text x="${comp.x + comp.w / 2}" y="${comp.y + comp.h / 2 + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">${comp.name}</text>
+            </g>
+          `);
+        } else {
+          frag.push(`<g>${buildWokwiComponentSvg(comp)}</g>`);
+        }
+
+        comp.pins.forEach((pin) => {
+          const pos = calcSvgPinPos(comp, pin);
+          const label = pin.display || pin.name;
+          const color = PIN_COLORS[pin.type] || '#2e9e45';
+          const isTop = pin.side === 'top';
+          const padY = isTop ? pos.y - 7 : pos.y;
+
+          if (isAbstract) {
+            const pillW = Math.max(24, label.length * 7.5 + 12);
+            const pillH = 18;
+            const cy = isTop ? pos.y - 20 : pos.y + 20;
+            const strokeCol = color === '#d99b00' ? '#c28800' : color;
+            frag.push(`
+              <g class="pin-hotspot" data-comp="${comp.id}" data-pin="${pin.name}">
+                <circle class="pin-hit-ring" cx="${pos.x}" cy="${pos.y}" r="14" fill="transparent" stroke="transparent"/>
+                <rect x="${pos.x - 6}" y="${padY}" width="12" height="7" fill="${color}" stroke="#1e293b" stroke-width="1"/>
+                <rect x="${pos.x - pillW / 2}" y="${cy - pillH / 2}" width="${pillW}" height="${pillH}" rx="${pillH / 2}" fill="#ffffff" stroke="${strokeCol}" stroke-width="1.5"/>
+                <text x="${pos.x}" y="${cy + 3.8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">${label}</text>
+              </g>
+            `);
+          } else {
+            const silkY = isTop ? pos.y + 16 : pos.y - 9;
+            frag.push(`
+              <g class="pin-hotspot" data-comp="${comp.id}" data-pin="${pin.name}">
+                <circle class="pin-hit-ring" cx="${pos.x}" cy="${pos.y}" r="14" fill="transparent" stroke="transparent"/>
+                <rect x="${pos.x - 4.5}" y="${pos.y - 4.5}" width="9" height="9" rx="1.5" fill="#111827" stroke="#9ca3af" stroke-width="1.4"/>
+                <circle cx="${pos.x}" cy="${pos.y}" r="2.2" fill="#facc15"/>
+                <text x="${pos.x}" y="${silkY}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#e2e8f0" opacity="0.88">${label}</text>
+              </g>
+            `);
+          }
+        });
+      });
+
+      svg.innerHTML = frag.join('');
+      updateQ();
+
+      svg.querySelectorAll('.pin-hotspot').forEach((el) => {
+        el.addEventListener('click', () => {
+          const cId = el.dataset.comp;
+          const pName = el.dataset.pin;
+          const curQ = paperData.questions[qIdx];
+          const isMatch = cId === curQ.compId && (pName === curQ.pin || (curQ.pin === 'GND' && pName === 'GND2'));
+
+          if (isMatch) {
+            const now = performance.now();
+            perItemMs.push(Math.round(now - qStart));
+            if (!qHadErr) firstHits += 1;
+            showToast('选择正确', 'ok');
+            qIdx += 1;
+            qHadErr = false;
+            qStart = now;
+
+            if (qIdx >= paperData.questions.length) {
+              const totalMs = Math.round(now - tStart);
+              state.currentPeriodData.t1 = {
+                totalSec: round2(totalMs / 1000),
+                firstAcc: round2((firstHits / paperData.questions.length) * 100),
+                errClicks: totalErr,
+                perItemMs
+              };
+              openScalePage('t1', () => startTask2(cfg));
+            } else {
+              updateQ();
+            }
+          } else {
+            totalErr += 1;
+            qHadErr = true;
+            showToast('选择有误，请核对模块名称与引脚标识', 'err');
+          }
+        });
+      });
+    }
+
+    // ==================== 任务 2：模块添加与拖拽连线 ====================
+    function startTask2(cfg) {
+      showPage('page-task2');
+      const paperData = TASK2_PAPERS[cfg.paper];
+      const isSelfBuild = cfg.swB === 1;
+      startStageTimer(isSelfBuild ? '任务 2 · 自建模块' : '任务 2 · 筛选模块');
+
+      $('t2-wire-hint').textContent = '请先在左侧添加所需 3 个外设模块';
+      $('btn-t2-submit').disabled = true;
+
+      const tImportStart = performance.now();
+      let tImportMs = 0, tWireStart = null, wrongWires = 0, distractorClicks = 0, undoCount = 0;
+
+      const placed = [
+        {
+          id: 'mcu',
+          name: cfg.paper === 1 ? 'Arduino UNO 主控' : 'Arduino Nano 主控',
+          x: 310, y: 210, w: 280, h: 94,
+          pins: paperData.mcuPins
+        }
+      ];
+      const wires = [];
+      let wireSeq = 0;
+      let hoveredPin = null;
+      let dragConn = null;
+      const addedIds = new Set();
+
+      const canvas = $('t2-canvas');
+      canvas.style.touchAction = 'none';
+      const ctx = canvas.getContext('2d');
+      const LOGICAL_W = 900, LOGICAL_H = 520;
+      const viewport = createResponsiveCanvasViewport(canvas, $('t2-stage-wrap'), LOGICAL_W, LOGICAL_H);
+
+      function getCompPinWorld(comp) {
+        const res = [];
+        const bySide = { top: [], bottom: [] };
+        comp.pins.forEach((p) => bySide[p.side || comp.pinSide || 'top'].push(p));
+        ['top', 'bottom'].forEach((side) => {
+          const list = bySide[side];
+          const n = list.length;
+          if (!n) return;
+          const margin = 24;
+          const span = Math.max(20, comp.w - margin * 2);
+          list.forEach((p, i) => {
+            const x = n === 1 ? comp.x + comp.w / 2 : comp.x + margin + (span * i) / (n - 1);
+            const y = side === 'top' ? comp.y : comp.y + comp.h;
+            res.push({
+              compId: comp.id, compName: comp.name, pinName: p.name, pinKey: p.pinKey || p.name,
+              type: p.type, side, dir: side === 'top' ? { dx: 0, dy: -1 } : { dx: 0, dy: 1 }, x, y
+            });
+          });
+        });
+        return res;
+      }
+
+      function normalizePairKey(a, b) {
+        const k1 = `${a[0]}:${a[1]}`, k2 = `${b[0]}:${b[1]}`;
+        return k1 < k2 ? `${k1}||${k2}` : `${k2}||${k1}`;
+      }
+      const targetKeySet = new Set(paperData.targetWires.map((tw) => normalizePairKey(tw.a, tw.b)));
+
+      function getCompletedTargetCount() {
+        const curKeys = new Set(wires.map((w) => normalizePairKey([w.src.compId, w.src.pinName], [w.tgt.compId, w.tgt.pinName])));
+        let ok = 0;
+        targetKeySet.forEach((k) => { if (curKeys.has(k)) ok += 1; });
+        return { ok, curKeys };
+      }
+
+      function rerouteT2Wires() {
+        if (!wires.length) return;
+        const requests = wires.map((w) => ({
+          id: w.id,
+          source: { componentId: w.src.compId, pos: { x: w.src.x, y: w.src.y }, dir: w.src.dir },
+          target: { componentId: w.tgt.compId, pos: { x: w.tgt.x, y: w.tgt.y }, dir: w.tgt.dir }
+        }));
+        const routed = FastHardwareWireRouter.routeAllWires(placed, requests, {
+          canvasPadding: 30,
+          bounds: { minX: 16, maxX: LOGICAL_W - 16, minY: 14, maxY: LOGICAL_H - 14 }
+        });
+        wires.forEach((w) => {
+          const pts = routed.get(w.id);
+          if (pts && pts.length >= 2) w.path = pts;
+        });
+      }
+
+      function renderT2Canvas() {
+        viewport.beginDraw(ctx);
+
+        // 1. 已连导线
+        wires.forEach((w) => {
+          const pts = w.path && w.path.length >= 2 ? w.path : [{ x: w.src.x, y: w.src.y }, { x: w.tgt.x, y: w.tgt.y }];
+          const col = w.valid ? w.color : '#ef4444';
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          if (!w.valid) ctx.setLineDash([6, 5]);
+          traceRoundedPolyline(ctx, pts, 7);
+          ctx.strokeStyle = 'rgba(255,255,255,0.94)';
+          ctx.lineWidth = 5.6;
+          ctx.stroke();
+          traceRoundedPolyline(ctx, pts, 7);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 2. 拖拽临时虚线
+        if (dragConn) {
+          const endPos = dragConn.hoveredTarget ? { x: dragConn.hoveredTarget.x, y: dragConn.hoveredTarget.y } : dragConn.currentPos;
+          ctx.save();
+          ctx.strokeStyle = dragConn.hoveredTarget ? '#1e8449' : '#2196f3';
+          ctx.lineWidth = 2.5;
+          ctx.lineCap = 'round';
+          ctx.setLineDash([6, 5]);
+          ctx.beginPath();
+          ctx.moveTo(dragConn.source.x, dragConn.source.y);
+          ctx.lineTo(endPos.x, endPos.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 3. 元件本体与引脚焊盘
+        const allPins = [];
+        placed.forEach((comp) => {
+          ctx.save();
+          ctx.fillStyle = '#f0f0f0';
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 2;
+          roundRectPath(ctx, comp.x, comp.y, comp.w, comp.h, 7);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '700 13.5px "Microsoft YaHei", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(comp.name, comp.x + comp.w / 2, comp.y + comp.h / 2);
+
+          getCompPinWorld(comp).forEach((p) => {
+            allPins.push(p);
+            const padY = p.side === 'top' ? p.y - 7 : p.y;
+            ctx.fillStyle = PIN_COLORS[p.type] || '#2e9e45';
+            ctx.fillRect(p.x - 6, padY, 12, 7);
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(p.x - 6, padY, 12, 7);
+          });
+          ctx.restore();
+        });
+
+        // 4. 顶层绘制所有引脚胶囊与交互高亮环（绝不被导线遮挡）
+        allPins.forEach((p) => {
+          const isDragSrc = dragConn && dragConn.source.compId === p.compId && dragConn.source.pinKey === p.pinKey;
+          const isDragTgt = dragConn && dragConn.hoveredTarget && dragConn.hoveredTarget.compId === p.compId && dragConn.hoveredTarget.pinKey === p.pinKey;
+          const isHover = !dragConn && hoveredPin && hoveredPin.compId === p.compId && hoveredPin.pinKey === p.pinKey;
+          const mode = (isDragSrc || isDragTgt || isHover) ? 'active' : 'normal';
+          drawPinCapsule(ctx, p.x, p.y, p.pinName, PIN_COLORS[p.type] || '#2e9e45', p.side, mode, false);
+
+          if (isDragSrc || isDragTgt || isHover) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, isDragTgt ? 12 : 10, 0, Math.PI * 2);
+            ctx.fillStyle = isDragTgt ? 'rgba(30, 132, 73, 0.18)' : 'rgba(37, 99, 235, 0.14)';
+            ctx.fill();
+            ctx.strokeStyle = isDragTgt ? '#1e8449' : '#2563eb';
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+
+        viewport.endDraw(ctx);
+      }
+
+      state.activeResizeFn = () => { viewport.syncSize(); renderT2Canvas(); };
+
+      function checkAllModulesImported() {
+        if (addedIds.size === paperData.requiredModules.length && tWireStart === null) {
+          tImportMs = Math.round(performance.now() - tImportStart);
+          tWireStart = performance.now();
+          startStageTimer('任务 2 · 拖动连线');
+          $('t2-wire-hint').textContent = '按住源引脚拖动至目标引脚后松开即可连线';
+          showToast('3 个外设已添加完成，请开始拖动连线', 'ok');
+        }
+        renderT2Sidebar();
+      }
+
+      function renderT2Sidebar() {
+        const panel = $('t2-side-panel');
+        const { ok, curKeys } = getCompletedTargetCount();
+        const readyToSubmit = addedIds.size === paperData.requiredModules.length && ok === paperData.targetWires.length;
+        $('btn-t2-submit').disabled = !readyToSubmit;
+
+        const topHeaderHtml = `
+          <div class="panel-top-row">
+            <span class="panel-tag">任务 2 · 搭建与连线</span>
+            <span class="task-counter">${addedIds.size < paperData.requiredModules.length ? '阶段 1 / 2' : '阶段 2 / 2'}</span>
+          </div>
+          <div class="prompt-box" style="padding:10px 12px;">
+            <div class="prompt-box-label">任务目标</div>
+            <div class="prompt-box-text" style="font-size:14px;">${paperData.title}</div>
+          </div>
+        `;
+
+        if (addedIds.size === paperData.requiredModules.length) {
+          const checklistHtml = paperData.targetWires.map((tw) => {
+            const done = curKeys.has(normalizePairKey(tw.a, tw.b));
+            return `<div class="checklist-item"><span class="checklist-dot ${done ? 'ok' : ''}">${done ? '✓' : ''}</span><span>${tw.label}</span></div>`;
+          }).join('');
+          panel.innerHTML = `
+            <div class="side-panel-fixed">
+              ${topHeaderHtml}
+              <div style="font-size:12.5px;font-weight:700;color:var(--green);">已完成外设添加，请按清单拖动引脚完成连线（${ok} / ${paperData.targetWires.length}）：</div>
+            </div>
+            <div class="side-panel-scroll">
+              <div class="ref-card">${checklistHtml}</div>
+            </div>
+          `;
+          return;
+        }
+
+        if (!isSelfBuild) {
+          const allLibItems = buildLibraryListForPaper(cfg.paper);
+          const remainCount = paperData.requiredModules.length - addedIds.size;
+          const neededChipsHtml = paperData.requiredModules.map((m) => {
+            const done = addedIds.has(m.id);
+            return `<span class="needed-chip ${done ? 'done' : ''}">${done ? '✓ ' : ''}${m.name}</span>`;
+          }).join('');
+          const neededCardInner = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong>需从库中找出 3 个模块</strong>
+              <span style="font-size:11.5px;font-weight:700;color:${remainCount ? 'var(--amber)' : 'var(--green)'};">剩余 ${remainCount} 个</span>
+            </div>
+            <div class="needed-chips">${neededChipsHtml}</div>
+          `;
+
+          const existingSearch = panel.querySelector('#t2-lib-search');
+          if (!existingSearch) {
+            panel.innerHTML = `
+              <div class="side-panel-fixed">
+                ${topHeaderHtml}
+                <div class="ref-card" id="t2-needed-card">${neededCardInner}</div>
+                <input id="t2-lib-search" class="lib-search" placeholder="输入关键词筛选（共 ${allLibItems.length} 项）..." />
+              </div>
+              <div class="lib-list" id="t2-lib-list"></div>
+            `;
+            panel.querySelector('#t2-lib-search').addEventListener('input', () => renderLibItemsOnly());
+          } else {
+            const needCard = panel.querySelector('#t2-needed-card');
+            if (needCard) needCard.innerHTML = neededCardInner;
+          }
+
+          const renderLibItemsOnly = () => {
+            const q = (panel.querySelector('#t2-lib-search')?.value || '').trim().toLowerCase();
+            const filtered = allLibItems.filter((it) => !q || it.name.toLowerCase().includes(q));
+            const listEl = panel.querySelector('#t2-lib-list');
+            const prevScroll = listEl.scrollTop;
+            listEl.innerHTML = filtered.map((item) => `
+              <div class="lib-item ${addedIds.has(item.id) ? 'added' : ''}" data-id="${item.id}">
+                <div class="lib-thumb">${renderLibraryThumbSvg(item)}</div>
+                <div class="lib-meta">
+                  <div class="lib-name">${item.name} ${addedIds.has(item.id) ? '✓' : ''}</div>
+                  <div class="lib-pins">${item.pins.map((p) => p.name).join(' · ')}</div>
+                </div>
+              </div>
+            `).join('');
+            listEl.scrollTop = prevScroll;
+
+            listEl.querySelectorAll('.lib-item').forEach((el) => {
+              el.addEventListener('click', () => {
+                const id = el.dataset.id;
+                if (addedIds.has(id)) return;
+                const req = paperData.requiredModules.find((m) => m.id === id);
+                if (!req) {
+                  distractorClicks += 1;
+                  showToast('该模块不是本任务所需外设，请核对上方清单', 'err');
+                  return;
+                }
+                addedIds.add(req.id);
+                placed.push({
+                  id: req.id, name: req.name,
+                  x: req.slot.x, y: req.slot.y, w: req.slot.w, h: req.slot.h,
+                  pinSide: req.slot.pinSide,
+                  pins: req.pins.map((p) => ({ name: p.name, type: p.type, side: req.slot.pinSide }))
+                });
+                rerouteT2Wires();
+                renderT2Canvas();
+                checkAllModulesImported();
+              });
+            });
+          };
+          renderLibItemsOnly();
+        } else {
+          const nextMod = paperData.requiredModules.find((m) => !addedIds.has(m.id));
+          const typeLabel = { power: '电源(红)', ground: '接地(黑)', digital_io: '数字(绿)', analog_io: '模拟(黄)' };
+          panel.innerHTML = `
+            <div class="side-panel-fixed">
+              ${topHeaderHtml}
+              <div class="ref-card">
+                <strong>待创建模块参数（第 ${addedIds.size + 1} / ${paperData.requiredModules.length} 个）：</strong><br/>
+                模块名：<strong>${nextMod.name}</strong><br/>
+                引脚定义：${nextMod.pins.map((p) => `${p.name}[${typeLabel[p.type]}]`).join('、')}
+              </div>
+            </div>
+            <div class="side-panel-scroll">
+              <div class="builder-box">
+                <div style="font-size:12px;font-weight:800;color:var(--navy);margin-bottom:6px;">自建元件表单（按上方参数填写）</div>
+                <input id="b1-name" class="lib-search" placeholder="输入模块名称（如 ${nextMod.name}）" style="margin-bottom:7px;" />
+                <div id="b1-pin-rows"></div>
+                <div style="display:flex;gap:6px;margin-top:8px;">
+                  <button id="btn-b1-addpin" class="btn btn-outline btn-sm" style="flex:1;">+ 添加引脚</button>
+                  <button id="btn-b1-create" class="btn btn-primary btn-sm" style="flex:1.4;">生成并加入画布</button>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--muted);margin-top:7px;">
+                已加入画布：${Array.from(addedIds).map((id) => paperData.requiredModules.find((m) => m.id === id).name).join('、') || '暂无'}
+              </div>
+            </div>
+          `;
+
+          const rowsWrap = panel.querySelector('#b1-pin-rows');
+          const addPinRow = () => {
+            const row = document.createElement('div');
+            row.className = 'pin-row-edit';
+            row.innerHTML = `
+              <input type="text" class="b1-pin-name" placeholder="引脚名(如 VCC)" />
+              <select class="b1-pin-type">
+                <option value="power">电源(红)</option>
+                <option value="ground">接地(黑)</option>
+                <option value="digital_io" selected>数字(绿)</option>
+                <option value="analog_io">模拟(黄)</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:0;height:29px;">×</button>
+            `;
+            row.querySelector('button').addEventListener('click', () => row.remove());
+            rowsWrap.appendChild(row);
+          };
+          for (let k = 0; k < nextMod.pins.length; k++) addPinRow();
+          panel.querySelector('#btn-b1-addpin').addEventListener('click', addPinRow);
+
+          panel.querySelector('#btn-b1-create').addEventListener('click', () => {
+            const nameVal = panel.querySelector('#b1-name').value.trim();
+            if (!nameVal) { showToast('请先输入模块名称', 'err'); return; }
+            const userPins = Array.from(rowsWrap.querySelectorAll('.pin-row-edit')).map((r) => ({
+              raw: r.querySelector('.b1-pin-name').value.trim().toUpperCase(),
+              type: r.querySelector('.b1-pin-type').value
+            })).filter((p) => p.raw);
+            if (userPins.length < nextMod.pins.length) {
+              showToast(`该模块共有 ${nextMod.pins.length} 个引脚，请填写完整`, 'err');
+              return;
+            }
+            const matchedPins = [];
+            for (const reqPin of nextMod.pins) {
+              const hit = userPins.find((up) => reqPin.aliases.includes(up.raw));
+              if (!hit) { showToast(`缺少引脚「${reqPin.name}」，请核对上方参数`, 'err'); return; }
+              matchedPins.push({ name: reqPin.name, type: hit.type, side: nextMod.slot.pinSide });
+            }
+            addedIds.add(nextMod.id);
+            placed.push({
+              id: nextMod.id, name: nameVal,
+              x: nextMod.slot.x, y: nextMod.slot.y, w: nextMod.slot.w, h: nextMod.slot.h,
+              pinSide: nextMod.slot.pinSide, pins: matchedPins
+            });
+            showToast(`已创建并加入「${nameVal}」`, 'ok');
+            rerouteT2Wires();
+            renderT2Canvas();
+            checkAllModulesImported();
+          });
+        }
+      }
+
+      function findPinNear(mx, my, excludeCompId = null) {
+        let best = null, bestD = 22;
+        for (const comp of placed) {
+          if (excludeCompId && comp.id === excludeCompId) continue;
+          for (const p of getCompPinWorld(comp)) {
+            const d = Math.hypot(mx - p.x, my - p.y);
+            if (d <= bestD) { bestD = d; best = p; }
+          }
+        }
+        return best;
+      }
+
+      canvas.onpointerdown = (e) => {
+        const pos = viewport.toLogical(e);
+        const hit = findPinNear(pos.x, pos.y);
+        if (!hit) return;
+        if (addedIds.size < paperData.requiredModules.length) {
+          showToast('请先添加全部 3 个外设模块后再连线');
+          return;
+        }
+        dragConn = { source: hit, currentPos: pos, hoveredTarget: null };
+        canvas.style.cursor = 'crosshair';
+        e.preventDefault();
+        renderT2Canvas();
+      };
+
+      window.onpointermove = (e) => {
+        const pos = viewport.toLogical(e);
+        if (dragConn) {
+          dragConn.currentPos = pos;
+          dragConn.hoveredTarget = findPinNear(pos.x, pos.y, dragConn.source.compId);
+          canvas.style.cursor = 'crosshair';
+          renderT2Canvas();
+          return;
+        }
+        const hit = addedIds.size >= paperData.requiredModules.length ? findPinNear(pos.x, pos.y) : null;
+        if ((hit?.compId !== hoveredPin?.compId) || (hit?.pinKey !== hoveredPin?.pinKey)) {
+          hoveredPin = hit;
+          canvas.style.cursor = hit ? 'crosshair' : 'default';
+          renderT2Canvas();
+        }
+      };
+
+      window.onpointerup = (e) => {
+        if (!dragConn) return;
+        const pos = viewport.toLogical(e);
+        const target = dragConn.hoveredTarget || findPinNear(pos.x, pos.y, dragConn.source.compId);
+        const src = dragConn.source;
+        dragConn = null;
+        canvas.style.cursor = 'default';
+        if (!target) { renderT2Canvas(); return; }
+
+        const key = normalizePairKey([src.compId, src.pinName], [target.compId, target.pinName]);
+        if (wires.some((w) => normalizePairKey([w.src.compId, w.src.pinName], [w.tgt.compId, w.tgt.pinName]) === key)) {
+          showToast('这两个引脚之间已有连线');
+          renderT2Canvas();
+          return;
+        }
+
+        const isValid = targetKeySet.has(key);
+        const color = resolveSemanticColor(src.type, target.type);
+        wires.push({ id: `t2w_${++wireSeq}`, src, tgt: target, color, valid: isValid, path: [] });
+        rerouteT2Wires();
+        if (!isValid) {
+          wrongWires += 1;
+          showToast('该连线与目标清单不符（已标红虚线），可撤销重连', 'err');
+        } else {
+          showToast('连线正确', 'ok');
+        }
+        renderT2Canvas();
+        renderT2Sidebar();
+      };
+
+      $('btn-t2-undo').onclick = () => {
+        if (!wires.length) return;
+        wires.pop();
+        undoCount += 1;
+        rerouteT2Wires();
+        renderT2Canvas();
+        renderT2Sidebar();
+      };
+
+      $('btn-t2-submit').onclick = () => {
+        canvas.onpointerdown = null;
+        window.onpointermove = null;
+        window.onpointerup = null;
+        state.activeResizeFn = null;
+        const wireMs = tWireStart ? Math.round(performance.now() - tWireStart) : 0;
+        state.currentPeriodData.t2 = {
+          importSec: round2(tImportMs / 1000),
+          wireSec: round2(wireMs / 1000),
+          totalSec: round2((tImportMs + wireMs) / 1000),
+          wrongWires, distractorClicks, undoCount
+        };
+        openScalePage('t2', () => openQuizPage(cfg.paper, () => startTask3(cfg)));
+      };
+
+      renderT2Sidebar();
+      viewport.syncSize();
+      renderT2Canvas();
+    }
+
+    // ==================== 任务 3：多线电路排查与修改 ====================
+    function startTask3(cfg) {
+      showPage('page-task3');
+      startStageTimer('任务 3 · 线路排查');
+      const enableDimming = cfg.swC === 1;
+      const data = createTask3Paper(cfg.paper);
+      const canvas = $('t3-canvas');
+      canvas.style.touchAction = 'none';
+      const ctx = canvas.getContext('2d');
+      const LOGICAL_W = 1120, LOGICAL_H = 560;
+      const viewport = createResponsiveCanvasViewport(canvas, $('t3-stage-wrap'), LOGICAL_W, LOGICAL_H);
+
+      let taskIdx = 0;
+      let selectedWire = null;
+      let hoveredWire = null;
+      let rewiringMode = false;
+      let dragEdit = null;
+      let suppressNextClick = false;
+      let misselect = 0, misdelete = 0;
+      const deletedCorrectForQ4 = new Set();
+      const tStart = performance.now();
+      let qStart = tStart;
+      const firstLocateMs = [];
+      let qLocated = false;
+
+      function getPinWorld(compId, pinName) {
+        const comp = data.comps.find((c) => c.id === compId);
+        const pin = comp.pins.find((p) => p.name === pinName);
+        const list = comp.pins.filter((p) => p.side === pin.side);
+        const idx = list.indexOf(pin);
+        const margin = 24;
+        const span = Math.max(24, comp.w - margin * 2);
+        const x = list.length === 1 ? comp.x + comp.w / 2 : comp.x + margin + (span * idx) / (list.length - 1);
+        const y = pin.side === 'top' ? comp.y : comp.y + comp.h;
+        return {
+          compId: comp.id, compName: comp.name, pinName: pin.name, display: pin.display || pin.name,
+          type: pin.type, side: pin.side, dir: pin.side === 'top' ? { dx: 0, dy: -1 } : { dx: 0, dy: 1 }, x, y
+        };
+      }
+
+      function rerouteT3Wires() {
+        const requests = data.wires.map((w) => {
+          const s = getPinWorld(w.src[0], w.src[1]);
+          const t = getPinWorld(w.tgt[0], w.tgt[1]);
+          return {
+            id: w.id,
+            source: { componentId: s.compId, pos: { x: s.x, y: s.y }, dir: s.dir },
+            target: { componentId: t.compId, pos: { x: t.x, y: t.y }, dir: t.dir }
+          };
+        });
+        const routed = FastHardwareWireRouter.routeAllWires(data.comps, requests, {
+          canvasPadding: 30,
+          bounds: { minX: 16, maxX: LOGICAL_W - 16, minY: 14, maxY: LOGICAL_H - 14 }
+        });
+        data.wires.forEach((w) => {
+          const pts = routed.get(w.id);
+          if (pts && pts.length >= 2) w.path = pts;
+        });
+      }
+
+      function computeWirePoints(w) {
+        if (Array.isArray(w.path) && w.path.length >= 2) return w.path;
+        const s = getPinWorld(w.src[0], w.src[1]);
+        const t = getPinWorld(w.tgt[0], w.tgt[1]);
+        return [{ x: s.x, y: s.y }, { x: t.x, y: t.y }];
+      }
+
+      function getWireColor(w) {
+        const s = getPinWorld(w.src[0], w.src[1]);
+        const t = getPinWorld(w.tgt[0], w.tgt[1]);
+        return resolveSemanticColor(s.type, t.type);
+      }
+
+      function updateHeaderPill() {
+        const pill = $('t3-header-pill');
+        if (!enableDimming) { pill.hidden = true; return; }
+        const active = selectedWire || hoveredWire;
+        if (!active) { pill.hidden = true; return; }
+        const s = getPinWorld(active.src[0], active.src[1]);
+        const t = getPinWorld(active.tgt[0], active.tgt[1]);
+        $('t3-pill-dot').style.backgroundColor = getWireColor(active);
+        $('t3-pill-src-comp').textContent = s.compName;
+        $('t3-pill-src-pin').textContent = `：${s.display}`;
+        $('t3-pill-tgt-comp').textContent = t.compName;
+        $('t3-pill-tgt-pin').textContent = `：${t.display}`;
+        pill.hidden = false;
+      }
+
+      function updateActionBar() {
+        $('t3-wire-count').textContent = `${data.wires.length} 条连线`;
+        if (!selectedWire) {
+          $('t3-selection-info').textContent = '当前未选中导线（请先在右侧点击目标导线）';
+          $('t3-selection-info').style.color = 'var(--muted)';
+          $('btn-t3-rewire').disabled = true;
+          $('btn-t3-delete').disabled = true;
+          $('btn-t3-deselect').disabled = true;
+        } else {
+          const s = getPinWorld(selectedWire.src[0], selectedWire.src[1]);
+          const t = getPinWorld(selectedWire.tgt[0], selectedWire.tgt[1]);
+          $('t3-selection-info').style.color = 'var(--navy)';
+          $('t3-selection-info').textContent = rewiringMode || dragEdit
+            ? '请点击或拖动至主控板的目标引脚完成改接'
+            : (enableDimming
+                ? `已选中：${s.compName}（${s.display}） ↔ ${t.compName}（${t.display}）`
+                : '已选中 1 条导线（请观察两端连线位置后选择改接或删除）');
+          $('btn-t3-rewire').disabled = false;
+          $('btn-t3-delete').disabled = false;
+          $('btn-t3-deselect').disabled = false;
+        }
+      }
+
+      function updatePrompt() {
+        const cur = data.tasks[taskIdx];
+        $('t3-prompt').textContent = cur.prompt;
+        $('t3-counter').textContent = `第 ${taskIdx + 1} / ${data.tasks.length} 题`;
+        renderProgressBars('t3-progress-bars', data.tasks.length, taskIdx);
+      }
+
+      function drawT3() {
+        viewport.beginDraw(ctx);
+
+        const hasDimming = Boolean(enableDimming && selectedWire);
+        const effHover = enableDimming && !hasDimming ? hoveredWire : null;
+        const activeCapsuleWire = enableDimming ? (selectedWire || effHover) : null;
+        const activePinSet = new Set();
+        if (activeCapsuleWire) {
+          activePinSet.add(`${activeCapsuleWire.src[0]}::${activeCapsuleWire.src[1]}`);
+          activePinSet.add(`${activeCapsuleWire.tgt[0]}::${activeCapsuleWire.tgt[1]}`);
+        }
+
+        // 1. 绘制全部导线
+        const drawSingleWire = (w) => {
+          const pts = computeWirePoints(w);
+          const col = getWireColor(w);
+          const isSel = w === selectedWire;
+          const isHov = w === effHover;
+          const dimmed = hasDimming && !isSel;
+
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          if (dimmed) ctx.globalAlpha = 0.16;
+
+          traceRoundedPolyline(ctx, pts, 7);
+          ctx.strokeStyle = dimmed ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.92)';
+          ctx.lineWidth = isSel ? 7.2 : isHov ? 5.8 : 4.8;
+          ctx.stroke();
+
+          if (isSel && enableDimming) { ctx.shadowColor = col; ctx.shadowBlur = 7; }
+          traceRoundedPolyline(ctx, pts, 7);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = isSel ? 3.5 : isHov ? 2.9 : 2.2;
+          ctx.stroke();
+
+          if (isSel && !enableDimming) {
+            ctx.shadowBlur = 0;
+            traceRoundedPolyline(ctx, pts, 7);
+            ctx.strokeStyle = 'rgba(37,99,235,0.45)';
+            ctx.lineWidth = 6.2;
+            ctx.stroke();
+          }
+          ctx.restore();
+        };
+
+        data.wires.forEach((w) => { if (w !== selectedWire && w !== effHover) drawSingleWire(w); });
+        if (effHover && effHover !== selectedWire) drawSingleWire(effHover);
+        if (selectedWire) drawSingleWire(selectedWire);
+
+        // 1.5 拖拽改接虚线预览
+        if (dragEdit) {
+          const endPos = dragEdit.hoveredPin ? { x: dragEdit.hoveredPin.x, y: dragEdit.hoveredPin.y } : dragEdit.currentPos;
+          ctx.save();
+          ctx.strokeStyle = dragEdit.hoveredPin ? '#1e8449' : '#2196f3';
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = 'round';
+          ctx.setLineDash([6, 5]);
+          ctx.beginPath();
+          ctx.moveTo(dragEdit.fixedEnd.x, dragEdit.fixedEnd.y);
+          ctx.lineTo(endPos.x, endPos.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 2. 绘制元件本体与焊盘
+        const allPinWorlds = [];
+        data.comps.forEach((comp) => {
+          ctx.save();
+          ctx.fillStyle = '#f0f0f0';
+          ctx.strokeStyle = '#334155';
+          ctx.lineWidth = 2;
+          roundRectPath(ctx, comp.x, comp.y, comp.w, comp.h, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#1e293b';
+          ctx.font = '700 13.5px "Microsoft YaHei", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(comp.name, comp.x + comp.w / 2, comp.y + comp.h / 2);
+
+          comp.pins.forEach((p) => {
+            const pw = getPinWorld(comp.id, p.name);
+            allPinWorlds.push(pw);
+            const padY = pw.side === 'top' ? pw.y - 7 : pw.y;
+            ctx.fillStyle = PIN_COLORS[pw.type] || '#2e9e45';
+            ctx.fillRect(pw.x - 5.5, padY, 11, 7);
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(pw.x - 5.5, padY, 11, 7);
+
+            if ((rewiringMode || dragEdit) && comp.id === 'mcu') {
+              const isDragHit = dragEdit && dragEdit.hoveredPin && dragEdit.hoveredPin.pinName === p.name;
+              ctx.beginPath();
+              ctx.arc(pw.x, pw.y, isDragHit ? 12 : 9, 0, Math.PI * 2);
+              if (isDragHit) { ctx.fillStyle = 'rgba(30, 132, 73, 0.22)'; ctx.fill(); }
+              ctx.strokeStyle = isDragHit ? '#1e8449' : 'rgba(37, 99, 235, 0.55)';
+              ctx.lineWidth = isDragHit ? 2.4 : 1.6;
+              ctx.stroke();
+            }
+          });
+          ctx.restore();
+        });
+
+        // 3. 置顶绘制全部清晰圆角胶囊引脚标签（平时白底语义细边胶囊，C1 选中/悬停切换高亮实心语义色大胶囊）
+        allPinWorlds.forEach((pw) => {
+          const key = `${pw.compId}::${pw.pinName}`;
+          if (activePinSet.has(key)) return;
+          drawPinCapsule(ctx, pw.x, pw.y, pw.display, PIN_COLORS[pw.type] || '#2e9e45', pw.side, 'normal', hasDimming);
+        });
+
+        if (activeCapsuleWire) {
+          const wCol = getWireColor(activeCapsuleWire);
+          [activeCapsuleWire.src, activeCapsuleWire.tgt].forEach((ep) => {
+            const pw = getPinWorld(ep[0], ep[1]);
+            drawPinCapsule(ctx, pw.x, pw.y, pw.display, wCol, pw.side, 'active', false);
+          });
+        }
+
+        // 4. 选中导线主控端蓝白可拖拽编辑圆点
+        if (selectedWire && !dragEdit) {
+          const tgtPw = getPinWorld(selectedWire.tgt[0], selectedWire.tgt[1]);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(tgtPw.x, tgtPw.y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = '#2563eb';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        viewport.endDraw(ctx);
+        updateHeaderPill();
+        updateActionBar();
+      }
+
+      state.activeResizeFn = () => { viewport.syncSize(); drawT3(); };
+
+      function findWireNear(mx, my) {
+        let best = null, bestDist = 11;
+        data.wires.forEach((w) => {
+          const pts = computeWirePoints(w);
+          for (let i = 0; i < pts.length - 1; i++) {
+            const d = distToSeg(mx, my, pts[i].x, pts[i].y, pts[i + 1].x, pts[i + 1].y);
+            if (d < bestDist) { bestDist = d; best = w; }
+          }
+        });
+        return best;
+      }
+
+      function findMcuPinNear(mx, my) {
+        const mcu = data.comps.find((c) => c.id === 'mcu');
+        let best = null, bestD = 20;
+        for (const p of mcu.pins) {
+          const pw = getPinWorld('mcu', p.name);
+          const d = Math.hypot(mx - pw.x, my - pw.y);
+          if (d <= bestD) { bestD = d; best = pw; }
+        }
+        return best;
+      }
+
+      function applyRewireToPin(hitPin) {
+        const curTask = data.tasks[taskIdx];
+        if (!selectedWire || !hitPin) return;
+        if (curTask.type === 'rewire' && selectedWire.id === curTask.wireId && hitPin.pinName === curTask.newTgtPin) {
+          selectedWire.tgt = ['mcu', hitPin.pinName];
+          rerouteT3Wires();
+          showToast('改接成功，进入下一题', 'ok');
+          advanceTask3();
+        } else {
+          misselect += 1;
+          showToast(`改接目标不符，请将指定导线改接至【${curTask.newTgtPin || '目标引脚'}】`, 'err');
+          rewiringMode = false;
+          drawT3();
+        }
+      }
+
+      function advanceTask3() {
+        taskIdx += 1;
+        selectedWire = null;
+        hoveredWire = null;
+        rewiringMode = false;
+        dragEdit = null;
+        qLocated = false;
+        qStart = performance.now();
+
+        if (taskIdx >= data.tasks.length) {
+          canvas.onpointerdown = null;
+          window.onpointermove = null;
+          window.onpointerup = null;
+          state.activeResizeFn = null;
+          const totalSec = round2((performance.now() - tStart) / 1000);
+          const avgLocate = avg(firstLocateMs) || 0;
+          const acc = round2(Math.max(0, 100 - (misselect * 8 + misdelete * 15)));
+          state.currentPeriodData.t3 = {
+            totalSec, locateSec: round2(avgLocate / 1000), accuracy: acc,
+            misselect, misdelete, totalErr: misselect + misdelete
+          };
+          openScalePage('t3', finishCurrentPeriod);
+        } else {
+          updatePrompt();
+          drawT3();
+        }
+      }
+
+      canvas.onpointerdown = (e) => {
+        if (!selectedWire) return;
+        const pos = viewport.toLogical(e);
+        const tgtPw = getPinWorld(selectedWire.tgt[0], selectedWire.tgt[1]);
+        if (Math.hypot(pos.x - tgtPw.x, pos.y - tgtPw.y) <= 16) {
+          const srcPw = getPinWorld(selectedWire.src[0], selectedWire.src[1]);
+          dragEdit = { wire: selectedWire, fixedEnd: srcPw, currentPos: pos, hoveredPin: null };
+          canvas.style.cursor = 'crosshair';
+          e.preventDefault();
+          drawT3();
+        }
+      };
+
+      window.onpointermove = (e) => {
+        const pos = viewport.toLogical(e);
+        if (dragEdit) {
+          dragEdit.currentPos = pos;
+          dragEdit.hoveredPin = findMcuPinNear(pos.x, pos.y);
+          canvas.style.cursor = 'crosshair';
+          drawT3();
+          return;
+        }
+        const w = findWireNear(pos.x, pos.y);
+        if (w !== hoveredWire) {
+          hoveredWire = w;
+          canvas.style.cursor = rewiringMode ? 'crosshair' : (w ? 'pointer' : 'default');
+          drawT3();
+        }
+      };
+
+      window.onpointerup = (e) => {
+        if (!dragEdit) return;
+        const pos = viewport.toLogical(e);
+        const hitPin = dragEdit.hoveredPin || findMcuPinNear(pos.x, pos.y);
+        dragEdit = null;
+        suppressNextClick = true;
+        canvas.style.cursor = 'default';
+        if (hitPin) applyRewireToPin(hitPin);
+        else drawT3();
+      };
+
+      canvas.onclick = (e) => {
+        if (suppressNextClick) { suppressNextClick = false; return; }
+        const pos = viewport.toLogical(e);
+        const curTask = data.tasks[taskIdx];
+
+        if (rewiringMode && selectedWire) {
+          const hitPin = findMcuPinNear(pos.x, pos.y);
+          if (!hitPin) { showToast('请点击主控板上的目标引脚完成改接'); return; }
+          applyRewireToPin(hitPin);
+          return;
+        }
+
+        const hitWire = findWireNear(pos.x, pos.y);
+        if (!hitWire) { selectedWire = null; drawT3(); return; }
+        selectedWire = hitWire;
+        const isTargetWire =
+          (curTask.type === 'rewire' && hitWire.id === curTask.wireId) ||
+          (curTask.type === 'delete' && curTask.targetWireIds.includes(hitWire.id));
+        if (isTargetWire) {
+          if (!qLocated) { qLocated = true; firstLocateMs.push(Math.round(performance.now() - qStart)); }
+        } else {
+          misselect += 1;
+        }
+        drawT3();
+      };
+
+      $('btn-t3-rewire').onclick = () => {
+        if (!selectedWire) return;
+        const curTask = data.tasks[taskIdx];
+        if (curTask.type !== 'rewire') { showToast('当前题目为拆除指定导线，无需改接'); return; }
+        if (selectedWire.id !== curTask.wireId) {
+          misselect += 1;
+          showToast('当前选中的并非目标导线，请核对两端引脚', 'err');
+          return;
+        }
+        rewiringMode = true;
+        drawT3();
+        showToast(`请点击主控板引脚【${curTask.newTgtPin}】，或直接拖动主控端蓝点`);
+      };
+
+      $('btn-t3-delete').onclick = () => {
+        if (!selectedWire) return;
+        const curTask = data.tasks[taskIdx];
+        if (curTask.type !== 'delete' || !curTask.targetWireIds.includes(selectedWire.id)) {
+          misdelete += 1;
+          showToast('当前导线不属于目标拆除项，已自动保护', 'err');
+          return;
+        }
+        const idx = data.wires.indexOf(selectedWire);
+        if (idx >= 0) data.wires.splice(idx, 1);
+        deletedCorrectForQ4.add(selectedWire.id);
+        selectedWire = null;
+        rerouteT3Wires();
+        if (deletedCorrectForQ4.size >= curTask.targetWireIds.length) {
+          showToast('目标导线已全部拆除，任务 3 完成', 'ok');
+          advanceTask3();
+        } else {
+          showToast('已拆除第 1 条目标导线，请继续选择第 2 条', 'ok');
+          drawT3();
+        }
+      };
+
+      $('btn-t3-deselect').onclick = () => { selectedWire = null; rewiringMode = false; drawT3(); };
+
+      rerouteT3Wires();
+      updatePrompt();
+      viewport.syncSize();
+      drawT3();
+    }
+
+    // ==================== 阶段评价量表页（全宽单屏 + 1-5 表情指引） ====================
+    function openScalePage(scaleKey, onComplete) {
+      state.activeResizeFn = null;
+      showPage('page-scale');
+      const scaleLabels = { t1: '任务 1 评价', t2: '任务 2 评价', t3: '任务 3 评价' };
+      startStageTimer(scaleLabels[scaleKey] || '阶段评价');
+
+      const def = SCALES[scaleKey];
+      $('scale-title').textContent = def.title;
+      $('scale-sub').textContent = def.sub;
+
+      // 渲染顶部 1-5 表情说明横幅
+      $('scale-face-legend').innerHTML = SCORE_FACES.map((f) => `
+        <div class="face-legend-item">
+          ${buildFaceSvg(f.val, 26)}
+          <div class="face-legend-text">
+            <span class="face-legend-score">${f.val} 分</span>
+            <span class="face-legend-desc">${f.label}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const list = $('scale-list');
+      list.innerHTML = '';
+      list.className = 'scale-grid ' + (def.items.length <= 3 ? 'cols-1' : def.items.length <= 6 ? 'cols-2' : 'cols-3');
+
+      const answers = {};
+      const refresh = () => {
+        const doneCount = Object.keys(answers).length;
+        $('scale-progress').textContent = `已答 ${doneCount} / ${def.items.length} 题`;
+        $('btn-scale-next').disabled = doneCount < def.items.length;
+      };
+
+      def.items.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'scale-item';
+        row.innerHTML = `
+          <div class="scale-q-text"><span class="scale-dim-tag">${item.dim}</span>${idx + 1}. ${item.text}</div>
+          <div class="stars-wrap">
+            ${SCORE_FACES.map((f) => `
+              <button type="button" class="star-btn" data-val="${f.val}" title="${f.val} 分：${f.label}">
+                ${buildFaceSvg(f.val, 20)}
+                <span class="score-num">${f.val}分</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        row.querySelectorAll('.star-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = Number(btn.dataset.val);
+            answers[item.id] = val;
+            row.classList.add('answered');
+            row.querySelectorAll('.star-btn').forEach((b) => {
+              b.classList.toggle('active', Number(b.dataset.val) === val);
+            });
+            refresh();
+          });
+        });
+        list.appendChild(row);
+      });
+
+      refresh();
+      $('btn-scale-next').onclick = () => {
+        Object.assign(state.currentPeriodData.scales, answers);
+        onComplete();
+      };
+    }
+
+    // ==================== 引脚规律迁移测验（全宽单屏无滚动） ====================
+    function openQuizPage(paper, onComplete) {
+      state.activeResizeFn = null;
+      showPage('page-quiz');
+      startStageTimer('引脚迁移测验');
+      const questions = QUIZZES[paper];
+      const list = $('quiz-list');
+      list.innerHTML = '';
+      const chosen = {};
+
+      const refresh = () => {
+        const n = Object.keys(chosen).length;
+        $('quiz-progress').textContent = `已答 ${n} / ${questions.length} 题`;
+        $('btn-quiz-submit').disabled = n < questions.length;
+      };
+
+      questions.forEach((q, qi) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-item' + (qi === questions.length - 1 ? ' span-full' : '');
+        card.innerHTML = `
+          <div class="quiz-q">${q.q}</div>
+          <div class="quiz-opts">
+            ${q.opts.map((o, oi) => `<div class="quiz-opt" data-oi="${oi}">${o}</div>`).join('')}
+          </div>
+        `;
+        card.querySelectorAll('.quiz-opt').forEach((optEl) => {
+          optEl.addEventListener('click', () => {
+            chosen[qi] = Number(optEl.dataset.oi);
+            card.classList.add('answered');
+            card.querySelectorAll('.quiz-opt').forEach((x) => x.classList.remove('selected'));
+            optEl.classList.add('selected');
+            refresh();
+          });
+        });
+        list.appendChild(card);
+      });
+
+      refresh();
+      $('btn-quiz-submit').onclick = () => {
+        let score = 0;
+        questions.forEach((q, qi) => { if (chosen[qi] === q.ans) score += 2; });
+        state.currentPeriodData.quiz = { score, maxScore: 10, answers: chosen };
+        showToast('测验结果已记录', 'ok');
+        onComplete();
+      };
+    }
+
+    // ==================== 中场休息与完结导出 ====================
+    function finishCurrentPeriod() {
+      const pd = state.currentPeriodData;
+      state.results[pd.scheme] = pd;
+      saveDraft();
+
+      if (state.periodIdx + 1 < state.schedule.length) {
+        updateTopSteps('rest');
+        $('top-version-badge').textContent = '中场休息';
+        startStageTimer('中场休息');
+        showPage('page-rest');
+        let remain = 120;
+        clearInterval(state.restHandle);
+        const renderClock = () => {
+          $('rest-clock').textContent = `${String(Math.floor(remain / 60)).padStart(2, '0')}:${String(remain % 60).padStart(2, '0')}`;
+        };
+        renderClock();
+        state.restHandle = setInterval(() => {
+          remain = Math.max(0, remain - 1);
+          renderClock();
+          if (remain === 0) clearInterval(state.restHandle);
+        }, 1000);
+        $('btn-start-period2').onclick = () => {
+          clearInterval(state.restHandle);
+          startPeriod(state.periodIdx + 1);
+        };
+      } else {
+        completeAllSession();
+      }
+    }
+
+    function buildWideRecord() {
+      const A = state.results.A || state.results.custom || {};
+      const B = state.results.B || {};
+      const sA = A.scales || {};
+      const sB = B.scales || {};
+      return {
+        pid: state.pid, group_no: state.groupNo,
+        order_type: state.customMode ? 'custom' : GROUP_PLANS[state.groupNo].orderType,
+        age: state.age, grade: state.grade, grade_level: state.grade <= 4 ? '低段3-4' : '高段5-6',
+        prior_score: calcPriorScore(), pq1: state.priorAnswers.pq1, pq2: state.priorAnswers.pq2, pq3: state.priorAnswers.pq3,
+        paper_A: A.paper || '', paper_B: B.paper || '',
+        t1_time_A: A.t1?.totalSec ?? '', t1_time_B: B.t1?.totalSec ?? '',
+        t1_acc_A: A.t1?.firstAcc ?? '', t1_acc_B: B.t1?.firstAcc ?? '',
+        t1_err_A: A.t1?.errClicks ?? '', t1_err_B: B.t1?.errClicks ?? '',
+        t1_clear_A: avg([sA.A1, sA.A2, sA.A3]), t1_clear_B: avg([sB.A1, sB.A2, sB.A3]),
+        t2_import_A: A.t2?.importSec ?? '', t2_import_B: B.t2?.importSec ?? '',
+        t2_wire_A: A.t2?.wireSec ?? '', t2_wire_B: B.t2?.wireSec ?? '',
+        t2_err_A: A.t2?.wrongWires ?? '', t2_err_B: B.t2?.wrongWires ?? '',
+        t2_il_A: avg([sA.B1, sA.B2, sA.B3]), t2_il_B: avg([sB.B1, sB.B2, sB.B3]),
+        t2_el_A: avg([sA.B4, sA.B5, sA.B6]), t2_el_B: avg([sB.B4, sB.B5, sB.B6]),
+        t2_gl_A: avg([sA.B7, sA.B8, sA.B9]), t2_gl_B: avg([sB.B7, sB.B8, sB.B9]),
+        t2_test_A: A.quiz?.score ?? '', t2_test_B: B.quiz?.score ?? '',
+        t3_time_A: A.t3?.totalSec ?? '', t3_time_B: B.t3?.totalSec ?? '',
+        t3_locate_A: A.t3?.locateSec ?? '', t3_locate_B: B.t3?.locateSec ?? '',
+        t3_acc_A: A.t3?.accuracy ?? '', t3_acc_B: B.t3?.accuracy ?? '',
+        t3_err_A: A.t3?.totalErr ?? '', t3_err_B: B.t3?.totalErr ?? '',
+        t3_easy_A: avg([sA.C1, sA.C2, sA.C3]), t3_easy_B: avg([sB.C1, sB.C2, sB.C3]),
+        sat_A: avg([sA.S1, sA.S2, sA.S3]), sat_B: avg([sB.S1, sB.S2, sB.S3]),
+        A1_A: sA.A1 ?? '', A2_A: sA.A2 ?? '', A3_A: sA.A3 ?? '',
+        B1_A: sA.B1 ?? '', B2_A: sA.B2 ?? '', B3_A: sA.B3 ?? '',
+        B4_A: sA.B4 ?? '', B5_A: sA.B5 ?? '', B6_A: sA.B6 ?? '',
+        B7_A: sA.B7 ?? '', B8_A: sA.B8 ?? '', B9_A: sA.B9 ?? '',
+        C1_A: sA.C1 ?? '', C2_A: sA.C2 ?? '', C3_A: sA.C3 ?? '',
+        S1_A: sA.S1 ?? '', S2_A: sA.S2 ?? '', S3_A: sA.S3 ?? '',
+        A1_B: sB.A1 ?? '', A2_B: sB.A2 ?? '', A3_B: sB.A3 ?? '',
+        B1_B: sB.B1 ?? '', B2_B: sB.B2 ?? '', B3_B: sB.B3 ?? '',
+        B4_B: sB.B4 ?? '', B5_B: sB.B5 ?? '', B6_B: sB.B6 ?? '',
+        B7_B: sB.B7 ?? '', B8_B: sB.B8 ?? '', B9_B: sB.B9 ?? '',
+        C1_B: sB.C1 ?? '', C2_B: sB.C2 ?? '', C3_B: sB.C3 ?? '',
+        S1_B: sB.S1 ?? '', S2_B: sB.S2 ?? '', S3_B: sB.S3 ?? '',
+        completed_at: new Date().toISOString()
+      };
+    }
+
+    function recordsToCsv(records) {
+      if (!records.length) return '';
+      const keys = Object.keys(records[0]);
+      const esc = (v) => { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+      const lines = [keys.join(',')];
+      records.forEach((r) => lines.push(keys.map((k) => esc(r[k])).join(',')));
+      return '\uFEFF' + lines.join('\r\n');
+    }
+
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function formatStamp() {
+      const d = new Date(), pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+    }
+
+    async function uploadToSupabaseIfEnabled(record) {
+      if (!SUPABASE_CONFIG.enabled || !SUPABASE_CONFIG.url || !SUPABASE_CONFIG.publishableKey) return;
+      try {
+        await fetch(`${SUPABASE_CONFIG.url.replace(/\/$/, '')}/rest/v1/${SUPABASE_CONFIG.table}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_CONFIG.publishableKey,
+            Authorization: `Bearer ${SUPABASE_CONFIG.publishableKey}`,
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify(record)
+        });
+      } catch (err) { console.warn('Supabase 上报失败（本地 CSV 已保存）:', err); }
+    }
+
+    function completeAllSession() {
+      const totalSec = state.startedAt ? Math.max(0, Math.floor((Date.now() - state.startedAt) / 1000)) : 0;
+      stopStageTimer('总耗时', `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`);
+      updateTopSteps('done');
+      $('top-version-badge').textContent = '已完成';
+      showPage('page-done');
+
+      const record = buildWideRecord();
+      const stamp = formatStamp();
+      const csvName = `preexp_${record.pid}_G${record.group_no}_${stamp}.csv`;
+      const jsonName = `preexp_${record.pid}_G${record.group_no}_${stamp}.json`;
+
+      const history = getHistoryRecords().filter((r) => r.pid !== record.pid);
+      history.push(record);
+      try {
+        localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history));
+        localStorage.removeItem(STORAGE_DRAFT_KEY);
+      } catch (_) {}
+
+      $('done-summary-wrap').innerHTML = `
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>指标汇总（编号 ${record.pid} · 第 ${record.group_no} 组 · ${record.age} 岁 · 先验 ${record.prior_score} 分）</th>
+              <th>方案甲（拟真基线）</th>
+              <th>方案乙（v0.3.0 优化）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>任务 1 · 引脚识别用时 / 首击正确率 / 清晰度评分</td><td>${record.t1_time_A}秒 / ${record.t1_acc_A}% / ${record.t1_clear_A}分</td><td>${record.t1_time_B}秒 / ${record.t1_acc_B}% / ${record.t1_clear_B}分</td></tr>
+            <tr><td>任务 2 · 添加 / 连线用时 / 理解评分 / 迁移测验</td><td>${record.t2_import_A}s / ${record.t2_wire_A}s / ${record.t2_gl_A}分 / ${record.t2_test_A}分</td><td>${record.t2_import_B}s / ${record.t2_wire_B}s / ${record.t2_gl_B}分 / ${record.t2_test_B}分</td></tr>
+            <tr><td>任务 3 · 改线用时 / 误操作 / 寻线评分 / 整体满意度</td><td>${record.t3_time_A}秒 / ${record.t3_err_A}次 / ${record.t3_easy_A}分 / ${record.sat_A}分</td><td>${record.t3_time_B}秒 / ${record.t3_err_B}次 / ${record.t3_easy_B}分 / ${record.sat_B}分</td></tr>
+          </tbody>
+        </table>
+      `;
+
+      const csvText = recordsToCsv([record]);
+      triggerDownload(csvName, csvText, 'text/csv;charset=utf-8;');
+      uploadToSupabaseIfEnabled(record);
+
+      $('btn-download-csv').onclick = () => triggerDownload(csvName, csvText, 'text/csv;charset=utf-8;');
+      $('btn-download-json').onclick = () => triggerDownload(jsonName, JSON.stringify({ record, raw: state.results }, null, 2), 'application/json;charset=utf-8;');
+      $('btn-download-all-from-done').onclick = () => {
+        const all = getHistoryRecords();
+        triggerDownload(`preexp_ALL_${all.length}人汇总_${formatStamp()}.csv`, recordsToCsv(all), 'text/csv;charset=utf-8;');
+      };
+      $('btn-next-child').onclick = () => {
+        const nextNum = Math.min(20, (parseInt((state.pid.match(/\d+/) || ['1'])[0], 10) || 1) + 1);
+        state.pid = 'P' + String(nextNum).padStart(2, '0');
+        state.groupNo = inferGroupFromPidNumber(nextNum);
+        state.priorAnswers = { pq1: 0, pq2: 0, pq3: 0 };
+        $('inp-pid').value = state.pid;
+        state.startedAt = null;
+        stopStageTimer('准备', '00:00');
+        $('top-version-badge').textContent = '主试准备';
+        $('top-pid-label').textContent = '未开始';
+        updateTopSteps('setup');
+        renderSetupPage();
+        showPage('page-setup');
+      };
+    }
+
+    $('btn-export-all-csv').addEventListener('click', () => {
+      const all = getHistoryRecords();
+      if (!all.length) return;
+      triggerDownload(`preexp_ALL_${all.length}人汇总_${formatStamp()}.csv`, recordsToCsv(all), 'text/csv;charset=utf-8;');
+      showToast(`已导出 ${all.length} 人汇总 CSV`, 'ok');
+    });
+
+    $('btn-clear-history').addEventListener('click', () => {
+      if (confirm('确认清空本机浏览器中缓存的历史汇总记录？（不会影响已下载至本地的 CSV 文件）')) {
+        localStorage.removeItem(STORAGE_HISTORY_KEY);
+        refreshHistoryBar();
+        showToast('已清空本机汇总缓存');
+      }
+    });
+
+    // ==================== Fast Hardware v0.3.0 同源正交分轨避障路由器 ====================
+    const FastHardwareWireRouter = (() => {
+      const DIRS = [
+        { dx: 1, dy: 0, opp: 1, horiz: true },
+        { dx: -1, dy: 0, opp: 0, horiz: true },
+        { dx: 0, dy: 1, opp: 3, horiz: false },
+        { dx: 0, dy: -1, opp: 2, horiz: false }
+      ];
+      const DEFAULT_OPTIONS = {
+        gridSize: 10, canvasPadding: 60, hardMargin: 8,
+        softMarginInner: 22, softMarginOuter: 34, softCostInner: 5, softCostOuter: 2,
+        exitMinDistance: 12, stepCost: 1, turnCost: 11, overlapCost: 58,
+        crossCost: 7, nodeTouchCost: 4, heuristicWeight: 1.45, maxExpansions: 120000
+      };
+      class MinHeap {
+        constructor() { this.states = []; this.priorities = []; this.size = 0; }
+        push(st, pr) {
+          let i = this.size++;
+          this.states[i] = st; this.priorities[i] = pr;
+          while (i > 0) {
+            const p = (i - 1) >> 1;
+            if (this.priorities[p] <= pr) break;
+            this.states[i] = this.states[p]; this.priorities[i] = this.priorities[p]; i = p;
+          }
+          this.states[i] = st; this.priorities[i] = pr;
+        }
+        pop() {
+          const top = this.states[0];
+          const n = --this.size;
+          if (n > 0) {
+            const ls = this.states[n], lp = this.priorities[n];
+            let i = 0; const half = n >> 1;
+            while (i < half) {
+              let c = (i << 1) + 1; const r = c + 1;
+              if (r < n && this.priorities[r] < this.priorities[c]) c = r;
+              if (lp <= this.priorities[c]) break;
+              this.states[i] = this.states[c]; this.priorities[i] = this.priorities[c]; i = c;
+            }
+            this.states[i] = ls; this.priorities[i] = lp;
+          }
+          return top;
+        }
+      }
+      function getComponentBoundingBox(comp) {
+        const x = Number(comp.x) || 0, y = Number(comp.y) || 0;
+        const w = Number(comp.w ?? comp.width) || 80, h = Number(comp.h ?? comp.height) || 60;
+        return { id: String(comp.id || ''), minX: x, maxX: x + w, minY: y, maxY: y + h };
+      }
+      function vectorToDirIndex(dir) {
+        const dx = Number(dir?.dx) || 0, dy = Number(dir?.dy) || 0;
+        if (Math.abs(dx) >= Math.abs(dy)) return dx >= 0 ? 0 : 1;
+        return dy >= 0 ? 2 : 3;
+      }
+      function simplifyOrthogonalPath(points) {
+        if (!Array.isArray(points) || points.length <= 2) return Array.isArray(points) ? points.map((p) => ({ x: p.x, y: p.y })) : [];
+        const dedup = [];
+        for (const p of points) {
+          if (!dedup.length || Math.hypot(p.x - dedup[dedup.length - 1].x, p.y - dedup[dedup.length - 1].y) > 0.25) dedup.push({ x: p.x, y: p.y });
+        }
+        if (dedup.length <= 2) return dedup;
+        const out = [dedup[0]];
+        for (let i = 1; i < dedup.length - 1; i++) {
+          const a = out[out.length - 1], b = dedup[i], c = dedup[i + 1];
+          const sameX = Math.abs(a.x - b.x) < 0.25 && Math.abs(b.x - c.x) < 0.25;
+          const sameY = Math.abs(a.y - b.y) < 0.25 && Math.abs(b.y - c.y) < 0.25;
+          if (!sameX && !sameY) out.push(b);
+        }
+        out.push(dedup[dedup.length - 1]);
+        return out;
+      }
+      function segmentHitsAnyBox(p1, p2, boxes, excludeIds, pad = 2) {
+        const minX = Math.min(p1.x, p2.x), maxX = Math.max(p1.x, p2.x);
+        const minY = Math.min(p1.y, p2.y), maxY = Math.max(p1.y, p2.y);
+        for (const b of boxes) {
+          if (excludeIds && excludeIds.has(b.id)) continue;
+          if (maxX > b.minX - pad && minX < b.maxX + pad && maxY > b.minY - pad && minY < b.maxY + pad) return true;
+        }
+        return false;
+      }
+      function buildRoutingGrid(components, requests, cfg) {
+        const boxes = (components || []).map(getComponentBoundingBox);
+        const gridSize = cfg.gridSize;
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const b of boxes) {
+          if (b.minX < minX) minX = b.minX; if (b.maxX > maxX) maxX = b.maxX;
+          if (b.minY < minY) minY = b.minY; if (b.maxY > maxY) maxY = b.maxY;
+        }
+        for (const r of requests) {
+          for (const ep of [r.source?.pos, r.target?.pos]) {
+            if (!ep) continue;
+            if (ep.x < minX) minX = ep.x; if (ep.x > maxX) maxX = ep.x;
+            if (ep.y < minY) minY = ep.y; if (ep.y > maxY) maxY = ep.y;
+          }
+        }
+        if (!Number.isFinite(minX)) { minX = 0; maxX = 900; minY = 0; maxY = 520; }
+        let originX = Math.floor((minX - cfg.canvasPadding) / gridSize) * gridSize;
+        let originY = Math.floor((minY - cfg.canvasPadding) / gridSize) * gridSize;
+        let endX = Math.ceil((maxX + cfg.canvasPadding) / gridSize) * gridSize;
+        let endY = Math.ceil((maxY + cfg.canvasPadding) / gridSize) * gridSize;
+        if (cfg.bounds) {
+          originX = Math.ceil(cfg.bounds.minX / gridSize) * gridSize;
+          originY = Math.ceil(cfg.bounds.minY / gridSize) * gridSize;
+          endX = Math.floor(cfg.bounds.maxX / gridSize) * gridSize;
+          endY = Math.floor(cfg.bounds.maxY / gridSize) * gridSize;
+        }
+        let step = gridSize;
+        let cols = Math.round((endX - originX) / step) + 1;
+        let rows = Math.round((endY - originY) / step) + 1;
+        while (cols * rows > 70000 && step < 40) {
+          step += 5;
+          cols = Math.ceil((endX - originX) / step) + 1;
+          rows = Math.ceil((endY - originY) / step) + 1;
+        }
+        const totalCells = cols * rows;
+        const blocked = new Uint8Array(totalCells);
+        const softCost = new Uint8Array(totalCells);
+        for (const b of boxes) {
+          const oMinGx = Math.max(0, Math.floor((b.minX - cfg.softMarginOuter - originX) / step));
+          const oMaxGx = Math.min(cols - 1, Math.ceil((b.maxX + cfg.softMarginOuter - originX) / step));
+          const oMinGy = Math.max(0, Math.floor((b.minY - cfg.softMarginOuter - originY) / step));
+          const oMaxGy = Math.min(rows - 1, Math.ceil((b.maxY + cfg.softMarginOuter - originY) / step));
+          for (let gy = oMinGy; gy <= oMaxGy; gy++) {
+            const wy = originY + gy * step, rowOff = gy * cols;
+            for (let gx = oMinGx; gx <= oMaxGx; gx++) {
+              const wx = originX + gx * step, idx = rowOff + gx;
+              if (wx >= b.minX - cfg.hardMargin && wx <= b.maxX + cfg.hardMargin && wy >= b.minY - cfg.hardMargin && wy <= b.maxY + cfg.hardMargin) blocked[idx] = 1;
+              else if (wx >= b.minX - cfg.softMarginInner && wx <= b.maxX + cfg.softMarginInner && wy >= b.minY - cfg.softMarginInner && wy <= b.maxY + cfg.softMarginInner) {
+                if (softCost[idx] < cfg.softCostInner) softCost[idx] = cfg.softCostInner;
+              } else if (softCost[idx] < cfg.softCostOuter) softCost[idx] = cfg.softCostOuter;
+            }
+          }
+        }
+        return {
+          boxes, originX, originY, step, cols, rows, totalCells, blocked, softCost,
+          hOcc: new Uint16Array(totalCells), vOcc: new Uint16Array(totalCells), nodeOcc: new Uint16Array(totalCells)
+        };
+      }
+      function findEndpointGridCell(endpoint, grid, cfg) {
+        const dirIdx = vectorToDirIndex(endpoint.dir), d = DIRS[dirIdx];
+        const minDist = Math.max(cfg.exitMinDistance, grid.step);
+        const clampGx = (gx) => Math.max(0, Math.min(grid.cols - 1, gx));
+        const clampGy = (gy) => Math.max(0, Math.min(grid.rows - 1, gy));
+        for (let k = 0; k <= 5; k++) {
+          const dist = minDist + k * grid.step;
+          const wx = endpoint.pos.x + d.dx * dist, wy = endpoint.pos.y + d.dy * dist;
+          const gx = clampGx(d.dx > 0 ? Math.ceil((wx - grid.originX) / grid.step) : d.dx < 0 ? Math.floor((wx - grid.originX) / grid.step) : Math.round((wx - grid.originX) / grid.step));
+          const gy = clampGy(d.dy > 0 ? Math.ceil((wy - grid.originY) / grid.step) : d.dy < 0 ? Math.floor((wy - grid.originY) / grid.step) : Math.round((wy - grid.originY) / grid.step));
+          if (!grid.blocked[gy * grid.cols + gx]) return { gx, gy, dirIdx };
+        }
+        return {
+          gx: clampGx(Math.round((endpoint.pos.x + d.dx * minDist - grid.originX) / grid.step)),
+          gy: clampGy(Math.round((endpoint.pos.y + d.dy * minDist - grid.originY) / grid.step)),
+          dirIdx
+        };
+      }
+      function buildFallbackPath(src, tgt, stubLen = 16) {
+        const sOut = { x: src.pos.x + (src.dir?.dx || 0) * stubLen, y: src.pos.y + (src.dir?.dy || 0) * stubLen };
+        const tOut = { x: tgt.pos.x + (tgt.dir?.dx || 0) * stubLen, y: tgt.pos.y + (tgt.dir?.dy || 0) * stubLen };
+        const midX = (sOut.x + tOut.x) / 2, midY = (sOut.y + tOut.y) / 2;
+        const pts = [src.pos, sOut];
+        if (Math.abs(tOut.x - sOut.x) >= Math.abs(tOut.y - sOut.y)) pts.push({ x: midX, y: sOut.y }, { x: midX, y: tOut.y });
+        else pts.push({ x: sOut.x, y: midY }, { x: tOut.x, y: midY });
+        pts.push(tOut, tgt.pos);
+        return simplifyOrthogonalPath(pts);
+      }
+      function anchorEndpointsToPins(gridPoints, src, tgt, boxes) {
+        const pts = simplifyOrthogonalPath(gridPoints);
+        if (!pts.length) return buildFallbackPath(src, tgt);
+        const srcDir = vectorToDirIndex(src.dir), tgtDir = vectorToDirIndex(tgt.dir);
+        const srcHoriz = DIRS[srcDir].horiz, tgtHoriz = DIRS[tgtDir].horiz;
+        const excludeSrc = new Set(src.componentId ? [String(src.componentId)] : []);
+        const excludeTgt = new Set(tgt.componentId ? [String(tgt.componentId)] : []);
+        const out = pts.map((p) => ({ x: p.x, y: p.y }));
+        if (out.length === 1) {
+          const p0 = out[0];
+          out.unshift({ x: src.pos.x, y: src.pos.y }, srcHoriz ? { x: p0.x, y: src.pos.y } : { x: src.pos.x, y: p0.y });
+        } else {
+          const p0 = out[0], p1 = out[1], seg0Horiz = Math.abs(p0.y - p1.y) < 0.25;
+          const p1InFront = (p1.x - src.pos.x) * DIRS[srcDir].dx + (p1.y - src.pos.y) * DIRS[srcDir].dy > 2;
+          if (srcHoriz && seg0Horiz) {
+            const cA = { x: src.pos.x, y: src.pos.y }, cB = { x: p1.x, y: src.pos.y };
+            if (out.length > 2 && p1InFront && !segmentHitsAnyBox(cA, cB, boxes, excludeSrc, 2)) { out[0] = cA; out[1] = cB; }
+            else out.unshift(cA, { x: p0.x, y: src.pos.y });
+          } else if (!srcHoriz && !seg0Horiz) {
+            const cA = { x: src.pos.x, y: src.pos.y }, cB = { x: src.pos.x, y: p1.y };
+            if (out.length > 2 && p1InFront && !segmentHitsAnyBox(cA, cB, boxes, excludeSrc, 2)) { out[0] = cA; out[1] = cB; }
+            else out.unshift(cA, { x: src.pos.x, y: p0.y });
+          } else if (srcHoriz) {
+            if ((p0.x - src.pos.x) * DIRS[srcDir].dx > 2) { out[0] = { x: p0.x, y: src.pos.y }; out.unshift({ x: src.pos.x, y: src.pos.y }); }
+            else out.unshift({ x: src.pos.x, y: src.pos.y }, { x: p0.x, y: src.pos.y });
+          } else {
+            if ((p0.y - src.pos.y) * DIRS[srcDir].dy > 2) { out[0] = { x: src.pos.x, y: p0.y }; out.unshift({ x: src.pos.x, y: src.pos.y }); }
+            else out.unshift({ x: src.pos.x, y: src.pos.y }, { x: src.pos.x, y: p0.y });
+          }
+        }
+        const n = out.length, pLast = out[n - 1], pPrev = out[n - 2];
+        const lastSegHoriz = Math.abs(pLast.y - pPrev.y) < 0.25;
+        const pPrevInFront = (pPrev.x - tgt.pos.x) * DIRS[tgtDir].dx + (pPrev.y - tgt.pos.y) * DIRS[tgtDir].dy > 2;
+        if (tgtHoriz && lastSegHoriz) {
+          const cP = { x: pPrev.x, y: tgt.pos.y }, cE = { x: tgt.pos.x, y: tgt.pos.y };
+          if (n >= 3 && pPrevInFront && !segmentHitsAnyBox(cP, cE, boxes, excludeTgt, 2)) { out[n - 2] = cP; out[n - 1] = cE; }
+          else out.push({ x: pLast.x, y: tgt.pos.y }, cE);
+        } else if (!tgtHoriz && !lastSegHoriz) {
+          const cP = { x: tgt.pos.x, y: pPrev.y }, cE = { x: tgt.pos.x, y: tgt.pos.y };
+          if (n >= 3 && pPrevInFront && !segmentHitsAnyBox(cP, cE, boxes, excludeTgt, 2)) { out[n - 2] = cP; out[n - 1] = cE; }
+          else out.push({ x: tgt.pos.x, y: pLast.y }, cE);
+        } else if (tgtHoriz) {
+          if ((pLast.x - tgt.pos.x) * DIRS[tgtDir].dx > 2) { out[n - 1] = { x: pLast.x, y: tgt.pos.y }; out.push({ x: tgt.pos.x, y: tgt.pos.y }); }
+          else out.push({ x: pLast.x, y: tgt.pos.y }, { x: tgt.pos.x, y: tgt.pos.y });
+        } else {
+          if ((pLast.y - tgt.pos.y) * DIRS[tgtDir].dy > 2) { out[n - 1] = { x: tgt.pos.x, y: pLast.y }; out.push({ x: tgt.pos.x, y: tgt.pos.y }); }
+          else out.push({ x: tgt.pos.x, y: pLast.y }, { x: tgt.pos.x, y: tgt.pos.y });
+        }
+        return simplifyOrthogonalPath(out);
+      }
+      function routeAllWires(components, wireRequests, userOptions) {
+        const result = new Map();
+        if (!Array.isArray(wireRequests) || !wireRequests.length) return result;
+        const cfg = { ...DEFAULT_OPTIONS, ...(userOptions || {}) };
+        const grid = buildRoutingGrid(components, wireRequests, cfg);
+        const { cols, rows, totalCells, originX, originY, step, blocked, softCost, hOcc, vOcc, nodeOcc, boxes } = grid;
+        const ordered = wireRequests
+          .map((req) => ({ req, dist: Math.abs((req.target?.pos?.x || 0) - (req.source?.pos?.x || 0)) + Math.abs((req.target?.pos?.y || 0) - (req.source?.pos?.y || 0)) }))
+          .sort((a, b) => (Math.abs(a.dist - b.dist) > 1 ? a.dist - b.dist : String(a.req.id).localeCompare(String(b.req.id))));
+
+        const totalStates = totalCells * 4;
+        const gScore = new Float32Array(totalStates), cameFrom = new Int32Array(totalStates);
+        const closedStamp = new Int32Array(totalStates), openStamp = new Int32Array(totalStates);
+        let stamp = 0;
+
+        for (let wIdx = 0; wIdx < ordered.length; wIdx++) {
+          const req = ordered[wIdx].req;
+          if (!req?.source?.pos || !req?.target?.pos) continue;
+          const startInfo = findEndpointGridCell(req.source, grid, cfg);
+          const endInfo = findEndpointGridCell(req.target, grid, cfg);
+          const startCell = startInfo.gy * cols + startInfo.gx, endCell = endInfo.gy * cols + endInfo.gx;
+          if (startCell === endCell) {
+            result.set(req.id, anchorEndpointsToPins([{ x: originX + startInfo.gx * step, y: originY + startInfo.gy * step }], req.source, req.target, boxes));
+            continue;
+          }
+          stamp += 1;
+          const heap = new MinHeap();
+          const startState = (startCell << 2) | startInfo.dirIdx;
+          const targetIncomingDir = DIRS[endInfo.dirIdx].opp;
+          gScore[startState] = 0; cameFrom[startState] = -1; openStamp[startState] = stamp;
+          heap.push(startState, (Math.abs(endInfo.gx - startInfo.gx) + Math.abs(endInfo.gy - startInfo.gy)) * cfg.heuristicWeight);
+
+          let foundState = -1, expansions = 0;
+          const expansionLimit = Math.max(cfg.maxExpansions, totalStates);
+          while (heap.size > 0 && expansions < expansionLimit) {
+            const curState = heap.pop();
+            if (closedStamp[curState] === stamp) continue;
+            closedStamp[curState] = stamp; expansions++;
+            const curCell = curState >> 2, curDir = curState & 3, curG = gScore[curState];
+            if (curCell === endCell) { foundState = curState; break; }
+            const cx = curCell % cols, cy = (curCell - cx) / cols, oppDir = DIRS[curDir].opp;
+            for (let ndir = 0; ndir < 4; ndir++) {
+              if (ndir === oppDir) continue;
+              const d = DIRS[ndir], nx = cx + d.dx, ny = cy + d.dy;
+              if (nx < 0 || nx >= cols || ny < 0 || ny >= rows) continue;
+              const nCell = ny * cols + nx, isEnd = nCell === endCell;
+              if (blocked[nCell] && !isEnd) continue;
+              let moveCost = cfg.stepCost + (ndir !== curDir ? cfg.turnCost : 0);
+              if (d.horiz) {
+                const eIdx = cy * cols + (d.dx > 0 ? cx : nx);
+                if (hOcc[eIdx] > 0) moveCost += cfg.overlapCost * hOcc[eIdx];
+                if (!isEnd && (vOcc[nCell] > 0 || (ny > 0 && vOcc[nCell - cols] > 0))) moveCost += cfg.crossCost;
+              } else {
+                const eIdx = (d.dy > 0 ? cy : ny) * cols + cx;
+                if (vOcc[eIdx] > 0) moveCost += cfg.overlapCost * vOcc[eIdx];
+                if (!isEnd && (hOcc[nCell] > 0 || (nx > 0 && hOcc[nCell - 1] > 0))) moveCost += cfg.crossCost;
+              }
+              if (!isEnd && nodeOcc[nCell] > 0) moveCost += cfg.nodeTouchCost;
+              if (!isEnd && softCost[nCell] > 0) moveCost += softCost[nCell];
+              if (isEnd && ndir !== targetIncomingDir) moveCost += cfg.turnCost * 0.7;
+              const nState = (nCell << 2) | ndir;
+              if (closedStamp[nState] === stamp) continue;
+              const tentativeG = curG + moveCost;
+              if (openStamp[nState] !== stamp || tentativeG < gScore[nState]) {
+                openStamp[nState] = stamp; gScore[nState] = tentativeG; cameFrom[nState] = curState;
+                heap.push(nState, tentativeG + (Math.abs(endInfo.gx - nx) + Math.abs(endInfo.gy - ny)) * cfg.heuristicWeight);
+              }
+            }
+          }
+          if (foundState === -1) { result.set(req.id, buildFallbackPath(req.source, req.target, Math.max(14, step))); continue; }
+          const cellPath = [];
+          for (let tr = foundState; tr !== -1; tr = cameFrom[tr]) cellPath.push(tr >> 2);
+          cellPath.reverse();
+          const worldGridPts = [];
+          for (let i = 0; i < cellPath.length; i++) {
+            const cell = cellPath[i], gx = cell % cols, gy = (cell - gx) / cols;
+            nodeOcc[cell] += 1;
+            worldGridPts.push({ x: originX + gx * step, y: originY + gy * step });
+            if (i > 0) {
+              const prevCell = cellPath[i - 1], px = prevCell % cols, py = (prevCell - px) / cols;
+              if (py === gy) hOcc[gy * cols + Math.min(px, gx)] += 1;
+              else if (px === gx) vOcc[Math.min(py, gy) * cols + gx] += 1;
+            }
+          }
+          result.set(req.id, anchorEndpointsToPins(worldGridPts, req.source, req.target, boxes));
+        }
+        return result;
+      }
+      return { routeAllWires, simplifyOrthogonalPath };
+    })();
+
+    function traceRoundedPolyline(ctx, pts, radius = 7) {
+      if (!Array.isArray(pts) || pts.length < 2) return;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const prev = pts[i - 1], curr = pts[i], next = pts[i + 1];
+        const seg1 = Math.hypot(curr.x - prev.x, curr.y - prev.y);
+        const seg2 = Math.hypot(next.x - curr.x, next.y - curr.y);
+        const r = Math.min(radius, seg1 / 2, seg2 / 2);
+        if (r > 0.5) ctx.arcTo(curr.x, curr.y, next.x, next.y, r);
+        else ctx.lineTo(curr.x, curr.y);
+      }
+      ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y);
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function resolveSemanticColor(t1, t2) {
+      const types = [t1, t2];
+      if (types.includes('ground')) return PIN_COLORS.ground;
+      if (types.includes('power')) return PIN_COLORS.power;
+      if (types.includes('analog_io')) return PIN_COLORS.analog_io;
+      if (types.includes('special')) return PIN_COLORS.special;
+      return PIN_COLORS.digital_io;
+    }
+
+    function distToSeg(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1, dy = y2 - y1, lenSq = dx * dx + dy * dy;
+      let t = lenSq ? ((px - x1) * dx + (py - y1) * dy) / lenSq : 0;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
+    renderSetupPage();
+  })();
+  </script>
+</body>
+</html>

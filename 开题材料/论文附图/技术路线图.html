@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: white; font-family: 'PingFang SC','Microsoft YaHei',sans-serif; }
+  .toolbar { position: fixed; top: 0; left: 0; right: 0; background: #f5f5f5; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; z-index: 100; border-bottom: 1px solid #ddd; }
+  .toolbar h3 { font-size: 14px; color: #333; }
+  .btn { padding: 8px 20px; background: #1890ff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+  .btn:hover { background: #40a9ff; }
+  .container { margin-top: 60px; display: flex; justify-content: center; padding: 20px; }
+  svg { max-width: 100%; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <h3>技术路线图 — 基于渐进式披露的儿童可视化电子原型搭建系统设计研究</h3>
+  <button class="btn" onclick="exportPNG()">📥 导出 PNG</button>
+</div>
+<div class="container">
+<svg id="roadmap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#000"/>
+    </marker>
+  </defs>
+  
+  <!-- Title removed -->
+  
+  <!-- ===== PHASE 1: 需求发现 ===== -->
+  <rect x="30" y="50" width="1140" height="160" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="600" y="74" text-anchor="middle" font-size="16" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">第一阶段：需求发现</text>
+  
+  <!-- Node 1.1 -->
+  <rect x="60" y="88" width="260" height="105" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="190" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">走查分析</text>
+  <line x1="90" y1="116" x2="290" y2="116" stroke="#000" stroke-width="1"/>
+  <text x="190" y="136" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">Tinkercad / Wokwi 可用性走查</text>
+  <text x="190" y="156" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">现有仿真工具界面走查</text>
+  
+  <!-- Arrow 1.1 -> 1.2 -->
+  <line x1="320" y1="140" x2="370" y2="140" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 1.2 -->
+  <rect x="370" y="88" width="260" height="105" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="500" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">视觉搜索压力测定</text>
+  <line x1="400" y1="116" x2="600" y2="116" stroke="#000" stroke-width="1"/>
+  <text x="500" y="136" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">平铺界面下儿童视觉搜索行为</text>
+  <text x="500" y="156" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">测量与眼动追踪</text>
+  
+  <!-- Arrow 1.2 -> 1.3 -->
+  <line x1="630" y1="140" x2="680" y2="140" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 1.3 -->
+  <rect x="680" y="88" width="260" height="105" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="810" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">定义过载源与指标</text>
+  <line x1="710" y1="116" x2="910" y2="116" stroke="#000" stroke-width="1"/>
+  <text x="810" y="136" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">界面过度默会的过载源</text>
+  <text x="810" y="156" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">操作回溯指标定义</text>
+  
+  <!-- Arrow 1.3 -> 1.4 -->
+  <line x1="940" y1="140" x2="980" y2="140" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 1.4 -->
+  <rect x="980" y="88" width="160" height="105" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="1060" y="110" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">问题定义</text>
+  <line x1="1010" y1="116" x2="1110" y2="116" stroke="#000" stroke-width="1"/>
+  <text x="1060" y="136" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">研究问题提炼</text>
+  
+  <!-- ===== PHASE 2: 系统开发 ===== -->
+  <rect x="30" y="240" width="1140" height="190" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="600" y="264" text-anchor="middle" font-size="16" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">第二阶段：系统开发</text>
+  
+  <!-- Arrow Phase1 -> Phase2 -->
+  <line x1="500" y1="213" x2="500" y2="235" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 2.1 -->
+  <rect x="60" y="278" width="260" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="190" y="300" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">理论基础构建</text>
+  <line x1="90" y1="306" x2="290" y2="306" stroke="#000" stroke-width="1"/>
+  <text x="190" y="326" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">CLT 认知负荷理论</text>
+  <text x="190" y="346" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">渐进式披露原则</text>
+  <text x="190" y="366" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">具身认知理论</text>
+  
+  <!-- Arrow 2.1 -> 2.2 -->
+  <line x1="320" y1="343" x2="370" y2="343" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 2.2 -->
+  <rect x="370" y="278" width="260" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="500" y="300" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">交互设计构建</text>
+  <line x1="400" y1="306" x2="600" y2="306" stroke="#000" stroke-width="1"/>
+  <text x="500" y="326" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">①界面层：多级过滤折叠</text>
+  <text x="500" y="346" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">②信息层：隐藏代码+AI</text>
+  <text x="500" y="366" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">③交互层：触发式闭环</text>
+  <text x="500" y="386" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">④反馈层：局部通知</text>
+  
+  <!-- Arrow 2.2 -> 2.3 -->
+  <line x1="630" y1="343" x2="680" y2="343" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 2.3 -->
+  <rect x="680" y="278" width="260" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="810" y="300" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">高保真原型开发</text>
+  <line x1="710" y1="306" x2="910" y2="306" stroke="#000" stroke-width="1"/>
+  <text x="810" y="326" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">Electron + React</text>
+  <text x="810" y="346" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">跨平台桌面系统</text>
+  <text x="810" y="366" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">自适应状态机</text>
+  
+  <!-- Arrow 2.3 -> 2.4 -->
+  <line x1="940" y1="343" x2="980" y2="343" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 2.4 脚手架设计 -->
+  <rect x="980" y="278" width="160" height="130" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="1060" y="300" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">脚手架设计</text>
+  <line x1="1010" y1="306" x2="1110" y2="306" stroke="#000" stroke-width="1"/>
+  <text x="1060" y="326" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">思维导图+按步引导</text>
+  
+  <!-- ===== PHASE 3: 评估反哺 ===== -->
+  <rect x="30" y="460" width="1140" height="150" rx="8" fill="#fff" stroke="#000" stroke-width="1.5" stroke-dasharray="8,4"/>
+  <text x="600" y="484" text-anchor="middle" font-size="16" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">第三阶段：评估反哺</text>
+  
+  <!-- Arrow Phase2 -> Phase3 -->
+  <line x1="500" y1="428" x2="500" y2="455" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 3.1 -->
+  <rect x="60" y="498" width="260" height="85" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="190" y="520" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">A/B对照实验</text>
+  <line x1="90" y1="526" x2="290" y2="526" stroke="#000" stroke-width="1"/>
+  <text x="190" y="546" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">12名儿童 分层随机分组</text>
+  
+  <!-- Arrow 3.1 -> 3.2 -->
+  <line x1="320" y1="540" x2="370" y2="540" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 3.2 -->
+  <rect x="370" y="498" width="260" height="85" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="500" y="520" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">数据采集</text>
+  <line x1="400" y1="526" x2="600" y2="526" stroke="#000" stroke-width="1"/>
+  <text x="500" y="546" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">行为日志 + TLX量表</text>
+  <text x="500" y="564" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">24h延迟迁移测试</text>
+  
+  <!-- Arrow 3.2 -> 3.3 -->
+  <line x1="630" y1="540" x2="680" y2="540" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 3.3 -->
+  <rect x="680" y="498" width="260" height="85" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="810" y="520" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">建模回归反哺</text>
+  <line x1="710" y1="526" x2="910" y2="526" stroke="#000" stroke-width="1"/>
+  <text x="810" y="546" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">回归分析验证假设</text>
+  <text x="810" y="564" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">反哺设计准则迭代</text>
+  
+  <!-- Arrow 3.3 -> 3.4 -->
+  <line x1="940" y1="540" x2="980" y2="540" stroke="#000" stroke-width="1.5" marker-end="url(#arrow)"/>
+  
+  <!-- Node 3.4 假设验证 -->
+  <rect x="980" y="498" width="160" height="85" rx="8" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <text x="1060" y="520" text-anchor="middle" font-size="15" font-weight="bold" fill="#000" font-family="'PingFang SC','Microsoft YaHei',sans-serif">假设验证</text>
+  <line x1="1010" y1="526" x2="1110" y2="526" stroke="#000" stroke-width="1"/>
+  <text x="1060" y="546" text-anchor="middle" font-size="13" fill="#333" font-family="'PingFang SC','Microsoft YaHei',sans-serif">H1-H4 四条假设</text>
+  
+  <!-- ===== Feedback loop ===== -->
+  <line x1="1060" y1="498" x2="1060" y2="408" stroke="#000" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#arrow)"/>
+  <text x="1100" y="448" text-anchor="middle" font-size="13" fill="#666" font-family="'PingFang SC','Microsoft YaHei',sans-serif">迭代反哺</text>
+  
+</svg>
+</div>
+
+<script>
+function exportPNG() {
+  const svg = document.getElementById('roadmap');
+  const svgData = new XMLSerializer().serializeToString(svg);
+  const svgBlob = new Blob([svgData], {type: 'image/svg+xml;charset=utf-8'});
+  const url = URL.createObjectURL(svgBlob);
+  
+  const img = new Image();
+  img.onload = function() {
+    // 2x scale for high resolution
+    const scale = 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200 * scale;
+    canvas.height = 750 * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.drawImage(img, 0, 0, 1200, 750);
+    
+    canvas.toBlob(function(blob) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '技术路线图.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(a.href);
+    }, 'image/png');
+    
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+}
+</script>
+</body>
+</html>
