@@ -79,8 +79,8 @@
   <text x="1008" y="205" text-anchor="middle" class="side-box-txt">理论梳理</text>
 
   <rect x="954" y="416" width="108" height="40" class="box"/>
-  <text x="1008" y="434" text-anchor="middle" class="side-box-txt">问题重构</text>
-  <text x="1008" y="450" text-anchor="middle" class="node-sm">提炼设计权衡</text>
+  <text x="1008" y="434" text-anchor="middle" class="side-box-txt">问题界定</text>
+  <text x="1008" y="450" text-anchor="middle" class="node-sm">提取设计要素</text>
 
   <rect x="954" y="704" width="108" height="44" class="box"/>
   <text x="1008" y="724" text-anchor="middle" class="side-box-txt">第一次实验</text>
@@ -88,7 +88,7 @@
 
   <rect x="954" y="972" width="108" height="40" class="box"/>
   <text x="1008" y="990" text-anchor="middle" class="side-box-txt">原型实践</text>
-  <text x="1008" y="1006" text-anchor="middle" class="node-sm">三层披露落地</text>
+  <text x="1008" y="1006" text-anchor="middle" class="node-sm">三层披露实现</text>
 
   <rect x="954" y="1198" width="108" height="44" class="box"/>
   <text x="1008" y="1218" text-anchor="middle" class="side-box-txt">第二次实验</text>
@@ -156,15 +156,15 @@
 
   <line x1="560" y1="278" x2="560" y2="306" class="arrow-line"/>
 
-  <!-- 2. 问题重构与三大非显而易见的设计权衡（第3章前半） -->
+  <!-- 2. 问题界定与三项核心设计权衡（第3章前半） -->
   <rect x="206" y="308" width="708" height="252" class="box-group"/>
 
   <rect x="292" y="324" width="536" height="34" class="box-soft"/>
-  <text x="560" y="346" text-anchor="middle" class="sec-head">现有工具信息过载诊断与研究问题重构（去虚就实）</text>
+  <text x="560" y="346" text-anchor="middle" class="sec-head">现有工具信息过载诊断与核心交互问题界定</text>
   <line x1="560" y1="358" x2="560" y2="378" class="arrow-line"/>
 
   <rect x="260" y="380" width="600" height="34" class="box"/>
-  <text x="560" y="402" text-anchor="middle" class="node-bold">聚焦三项存在真实权衡（非显而易见）的核心交互问题与实验自变量</text>
+  <text x="560" y="402" text-anchor="middle" class="node-bold">提取三项核心交互设计权衡维度与实验自变量</text>
 
   <!-- 分叉至三大权衡 -->
   <line x1="560" y1="414" x2="560" y2="430" class="line"/>
@@ -207,8 +207,8 @@
   <line x1="560" y1="642" x2="560" y2="660" class="arrow-line"/>
 
   <rect x="242" y="662" width="636" height="46" class="box"/>
-  <text x="560" y="681" text-anchor="middle" class="node-bold">独立离线交互探针（exp1-probe.html）· 3 项独立单因素两水平被试内子实验（每项完整配对 N = 20）</text>
-  <text x="560" y="699" text-anchor="middle" class="node-sm">20 名小学 3–6 年级儿童分 4 组连续顺排（P01–P20），平衡施测顺序（先甲/先乙）与等值双题卷（单人 ≤ 30 min）</text>
+  <text x="560" y="681" text-anchor="middle" class="node-bold">独立交互实验原型 · 3 项单因素两水平被试内子实验（每项有效配对 N = 20）</text>
+  <text x="560" y="699" text-anchor="middle" class="node-sm">20 名小学 3–6 年级儿童分 4 个平衡小组，抵消施测顺序与等值双题卷干扰（单人 ≤ 30 min）</text>
 
   <!-- 双路因变量采集 -->
   <line x1="560" y1="708" x2="560" y2="722" class="line"/>
@@ -231,7 +231,7 @@
   <line x1="560" y1="796" x2="560" y2="810" class="arrow-line"/>
 
   <rect x="260" y="812" width="600" height="34" class="box-soft"/>
-  <text x="560" y="834" text-anchor="middle" class="node-bold">5 步统计检验（描述/信度/配对 t/ANOVA/回归）➔ 确立儿童可视化电子原型三项基础设计准则</text>
+  <text x="560" y="834" text-anchor="middle" class="node-bold">量化统计检验（描述/信度/配对 t/ANOVA/协变量回归）→ 确立三项基础交互设计准则</text>
 
   <line x1="560" y1="860" x2="560" y2="888" class="arrow-line"/>
 
@@ -239,41 +239,41 @@
   <rect x="206" y="890" width="708" height="196" class="box-group"/>
 
   <rect x="260" y="906" width="600" height="34" class="box-soft"/>
-  <text x="560" y="928" text-anchor="middle" class="sec-head">设计实践：Fast Hardware（v0.3.0）三层渐进式披露原型与轻量实验载体</text>
+  <text x="560" y="928" text-anchor="middle" class="sec-head">设计实践：基于渐进式披露的儿童可视化电子原型系统（Fast Hardware）</text>
 
   <line x1="560" y1="940" x2="560" y2="956" class="line"/>
   <line x1="392" y1="956" x2="728" y2="956" class="line"/>
   <line x1="392" y1="956" x2="392" y2="970" class="arrow-line"/>
   <line x1="728" y1="956" x2="728" y2="970" class="arrow-line"/>
 
-  <!-- 左：三层披露交互落地 -->
+  <!-- 左：三层披露交互实现 -->
   <rect x="224" y="972" width="336" height="98" class="box"/>
   <rect x="224" y="972" width="336" height="26" class="box-soft"/>
-  <text x="392" y="989" text-anchor="middle" class="node-bold">三层渐进式披露核心交互落地（v0.3.0 基线）</text>
+  <text x="392" y="989" text-anchor="middle" class="node-bold">三层渐进式披露交互机制实现</text>
   <text x="392" y="1015" text-anchor="middle" class="node-sm">感知层：极简抽象元件 + 5 类语义色圆角胶囊引脚</text>
   <text x="392" y="1036" text-anchor="middle" class="node-sm">建构层：对照实物自建入库 + AI 分步支架引导</text>
   <text x="392" y="1057" text-anchor="middle" class="node-sm">交互层：选中聚焦锁定屏蔽 + 正交分轨避障拖拽连线</text>
 
-  <!-- 右：最小改动实验开关 -->
+  <!-- 右：对照评估与数据采集机制 -->
   <rect x="576" y="972" width="320" height="98" class="box"/>
   <rect x="576" y="972" width="320" height="26" class="box-soft"/>
-  <text x="736" y="989" text-anchor="middle" class="node-bold">最小改动实验载体扩展（仅增 3 项轻量开关）</text>
-  <text x="736" y="1015" text-anchor="middle" class="node-sm">① 披露组 / 全量对照组切换（屏蔽与 Prompt 分流）</text>
-  <text x="736" y="1036" text-anchor="middle" class="node-sm">② 一键撤除 AI 支架开关（支持同构迁移测试）</text>
-  <text x="736" y="1057" text-anchor="middle" class="node-sm">③ 轻量操作行为埋点与结构化 CSV 一键导出</text>
+  <text x="736" y="989" text-anchor="middle" class="node-bold">对照评估与行为采集机制构建</text>
+  <text x="736" y="1015" text-anchor="middle" class="node-sm">① 披露模式 / 全量对照模式双条件切换</text>
+  <text x="736" y="1036" text-anchor="middle" class="node-sm">② AI 分步支架按需撤除（支持独立迁移评估）</text>
+  <text x="736" y="1057" text-anchor="middle" class="node-sm">③ 操作行为日志自动埋点与结构化导出</text>
 
   <line x1="560" y1="1086" x2="560" y2="1114" class="arrow-line"/>
 
-  <!-- 5. 第二次实验：单场整机原型综合评估工作坊（第5章） -->
+  <!-- 5. 第二次实验：整机原型综合评估工作坊（第5章） -->
   <rect x="206" y="1116" width="708" height="236" class="box-group"/>
 
   <rect x="252" y="1130" width="616" height="34" class="box-soft"/>
-  <text x="560" y="1152" text-anchor="middle" class="sec-head">第二次实验：整机原型综合评估工作坊（单场闭环，解决 Q3）</text>
+  <text x="560" y="1152" text-anchor="middle" class="sec-head">第二次实验：整机原型综合评估工作坊（解决 Q3）</text>
   <line x1="560" y1="1164" x2="560" y2="1178" class="arrow-line"/>
 
   <rect x="242" y="1180" width="636" height="44" class="box"/>
-  <text x="560" y="1198" text-anchor="middle" class="node-bold">先验分层随机组间对照（渐进式披露组 vs 全量平铺对照组）+ 同场短休后「撤支架」同构迁移任务</text>
-  <text x="560" y="1216" text-anchor="middle" class="node-sm">单场约 75–90 分钟完成全流程（避免跨天失访），对比完整搭建表现与撤除 AI 支架后的独立迁移表现</text>
+  <text x="560" y="1198" text-anchor="middle" class="node-bold">先验分层随机组间对照（披露组 vs 全量对照组）+ 撤除支架同构迁移评估</text>
+  <text x="560" y="1216" text-anchor="middle" class="node-sm">单场 75–90 分钟完成整机搭建与短休后无支架同构变式迁移，检验整机负荷与图式内化效果</text>
 
   <line x1="560" y1="1224" x2="560" y2="1236" class="line"/>
   <line x1="392" y1="1236" x2="728" y2="1236" class="line"/>

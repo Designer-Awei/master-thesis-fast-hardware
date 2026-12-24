@@ -1,0 +1,337 @@
+<mxfile host="app.diagrams.net" modified="2026-12-24T09:00:00.000Z" agent="FastHardwareThesis" version="24.7.17" type="device">
+  <diagram id="thesis-framework-1-7" name="图1-7 论文完整研究框架图">
+    <mxGraphModel dx="1220" dy="1560" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1120" pageHeight="1480" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- 学术外边框 -->
+        <mxCell id="frame_outer" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1080" height="1440" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== 左栏：研究方法（虚线框） ==================== -->
+        <mxCell id="left_dash" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#475569;strokeWidth=1.2;dashed=1;dashPattern=6 5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="42" width="144" height="1396" as="geometry"/>
+        </mxCell>
+        <mxCell id="left_title" value="&lt;b&gt;研究方法&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="60" width="108" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lm_1" value="&lt;b&gt;文献研究&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="182" width="108" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_2" value="&lt;b&gt;竞品走查&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="346" width="108" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_3" value="&lt;b&gt;课堂观察&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="394" width="108" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_4" value="&lt;b&gt;需求访谈&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="442" width="108" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_5" value="&lt;b&gt;归纳演绎&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="490" width="108" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_6" value="&lt;b&gt;受控实验法&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="654" width="108" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_7" value="&lt;b&gt;量表与测验&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="706" width="108" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_8" value="&lt;b&gt;量化统计&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="758" width="108" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_9" value="&lt;b&gt;交互设计&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="948" width="108" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_10" value="&lt;b&gt;原型实现&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="1000" width="108" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_11" value="&lt;b&gt;工作坊评估&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="1148" width="108" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_12" value="&lt;b&gt;行为日志法&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="1200" width="108" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="lm_13" value="&lt;b&gt;对照与迁移&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="58" y="1252" width="108" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== 右栏：研究思路（虚线框） ==================== -->
+        <mxCell id="right_dash" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#475569;strokeWidth=1.2;dashed=1;dashPattern=6 5;" vertex="1" parent="1">
+          <mxGeometry x="936" y="42" width="144" height="1396" as="geometry"/>
+        </mxCell>
+        <mxCell id="right_title" value="&lt;b&gt;研究思路&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="954" y="60" width="108" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="rm_1" value="&lt;b&gt;理论梳理&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="954" y="182" width="108" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_2" value="&lt;b&gt;问题界定&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;提取设计要素&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="954" y="416" width="108" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_3" value="&lt;b&gt;第一次实验&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;确立设计准则&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="954" y="704" width="108" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_4" value="&lt;b&gt;原型实践&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;三层披露实现&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="954" y="972" width="108" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_5" value="&lt;b&gt;第二次实验&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;整机综合评估&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="954" y="1198" width="108" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="rm_6" value="&lt;b&gt;总结与展望&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="954" y="1376" width="108" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- 右栏纵向虚线引导 -->
+        <mxCell id="rg_1" value="" style="endArrow=none;dashed=1;dashPattern=4 4;strokeColor=#64748b;strokeWidth=1;" edge="1" parent="1" source="rm_1" target="rm_2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rg_2" value="" style="endArrow=none;dashed=1;dashPattern=4 4;strokeColor=#64748b;strokeWidth=1;" edge="1" parent="1" source="rm_2" target="rm_3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rg_3" value="" style="endArrow=none;dashed=1;dashPattern=4 4;strokeColor=#64748b;strokeWidth=1;" edge="1" parent="1" source="rm_3" target="rm_4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rg_4" value="" style="endArrow=none;dashed=1;dashPattern=4 4;strokeColor=#64748b;strokeWidth=1;" edge="1" parent="1" source="rm_4" target="rm_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rg_5" value="" style="endArrow=none;dashed=1;dashPattern=4 4;strokeColor=#64748b;strokeWidth=1;" edge="1" parent="1" source="rm_5" target="rm_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== 中栏：主干研究框架 ==================== -->
+        <!-- 0. 顶部总题 -->
+        <mxCell id="main_title" value="&lt;b&gt;基于渐进式披露的儿童可视化电子原型搭建系统设计研究&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=17;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="234" y="54" width="652" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- 1. 理论与现状基础模块 -->
+        <mxCell id="mod_1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="206" y="130" width="708" height="148" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_t_m1" value="" style="endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="main_title" target="mod_1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="th_1" value="&lt;b&gt;认知负荷理论（CLT）&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="224" y="170" width="196" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="th_1a" value="三类认知负荷" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="224" y="228" width="94" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="th_1b" value="图式建构与迁移" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="326" y="228" width="94" height="34" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="th_2" value="&lt;b&gt;渐进式披露与脚手架&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="462" y="170" width="196" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="th_2a" value="信息分层呈现" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="462" y="228" width="94" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="th_2b" value="提示与支架撤除" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="564" y="228" width="94" height="34" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="th_3" value="&lt;b&gt;儿童可视化电子原型工具&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="700" y="170" width="196" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="th_3a" value="积木封装断层" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="700" y="228" width="94" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="th_3b" value="仿真全量过载" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="802" y="228" width="94" height="34" as="geometry"/>
+        </mxCell>
+
+        <!-- 模块1连线 -->
+        <mxCell id="e_m1_t1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" target="th_1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="130" as="sourcePoint"/>
+            <Array as="points"><mxPoint x="560" y="152"/><mxPoint x="322" y="152"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_m1_t2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" target="th_2">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="560" y="130" as="sourcePoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="e_m1_t3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" target="th_3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="130" as="sourcePoint"/>
+            <Array as="points"><mxPoint x="560" y="152"/><mxPoint x="798" y="152"/></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_t1_a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="th_1" target="th_1a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_t1_b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="th_1" target="th_1b">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_t2_a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="th_2" target="th_2a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_t2_b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="th_2" target="th_2b">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_t3_a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="th_3" target="th_3a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_t3_b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=none;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="th_3" target="th_3b">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 2. 问题界定与三项核心设计权衡模块 -->
+        <mxCell id="mod_2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="206" y="308" width="708" height="252" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m1_m2" value="" style="endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="mod_1" target="mod_2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m2_head" value="&lt;b&gt;现有工具信息过载诊断与核心交互问题界定&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="292" y="324" width="536" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2_sub" value="&lt;b&gt;提取三项核心交互设计权衡维度与实验自变量&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="260" y="380" width="600" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m2_hs" value="" style="endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m2_head" target="m2_sub">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m2_a" value="&lt;b&gt;感知层 · 自变量 A（Q1）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;b&gt;高拟真具象 vs 极简语义抽象&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;实物具身对应与视觉搜索&lt;br&gt;噪音之间的认知权衡&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="224" y="446" width="196" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2_b" value="&lt;b&gt;建构层 · 自变量 B（Q2）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;b&gt;预置库检索 vs 对照主动自建&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;前端建构耗时与生成效应&lt;br&gt;引脚迁移理解之间的权衡&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="462" y="446" width="196" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2_c" value="&lt;b&gt;交互层 · 自变量 C（Q2）&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;b&gt;全局拓扑全显 vs 局部聚焦屏蔽&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;多线全局上下文完整与&lt;br&gt;防误操作效率之间的权衡&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;verticalAlign=top;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="700" y="446" width="196" height="96" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_m2_a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m2_sub" target="m2_a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m2_b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m2_sub" target="m2_b">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m2_c" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m2_sub" target="m2_c">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 3. 第一次实验模块 -->
+        <mxCell id="mod_3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="206" y="590" width="708" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m2_m3" value="" style="endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="mod_2" target="mod_3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m3_head" value="&lt;b&gt;第一次实验：三项基础交互机制验证实验（解决 Q1 / Q2）&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="242" y="606" width="636" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3_design" value="&lt;b&gt;独立交互实验原型 · 3 项单因素两水平被试内子实验（每项有效配对 N = 20）&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;20 名小学 3–6 年级儿童分 4 个平衡小组，抵消施测顺序与等值双题卷干扰（单人 ≤ 30 min）&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="242" y="662" width="636" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3_obj" value="&lt;b&gt;客观因变量（系统自动记录）&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;分阶段耗时 · 首击正确率 · 误操作 · 10 分迁移测验&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="242" y="738" width="300" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3_sub" value="&lt;b&gt;主观因变量与协变量&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;1–5 级表情量表（清晰度/负荷/信心/满意度）· 年龄/先验分&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="578" y="738" width="300" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3_out" value="&lt;b&gt;量化统计检验（描述/信度/配对 t/ANOVA/协变量回归）→ 确立三项基础交互设计准则&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="260" y="812" width="600" height="34" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_m3_1" value="" style="endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m3_head" target="m3_design">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m3_2a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m3_design" target="m3_obj">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m3_2b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m3_design" target="m3_sub">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m3_3a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m3_obj" target="m3_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m3_3b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m3_sub" target="m3_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 4. 原型设计实践模块 -->
+        <mxCell id="mod_4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="206" y="890" width="708" height="196" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m3_m4" value="" style="endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="mod_3" target="mod_4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m4_head" value="&lt;b&gt;设计实践：基于渐进式披露的儿童可视化电子原型系统（Fast Hardware）&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="260" y="906" width="600" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4_left" value="&lt;b&gt;三层渐进式披露交互机制实现&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;感知层：极简抽象元件 + 5 类语义色圆角胶囊引脚&lt;br&gt;建构层：对照实物自建入库 + AI 分步支架引导&lt;br&gt;交互层：选中聚焦锁定屏蔽 + 正交分轨避障拖拽连线&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;verticalAlign=top;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="224" y="972" width="336" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="m4_right" value="&lt;b&gt;对照评估与行为采集机制构建&lt;/b&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;① 披露模式 / 全量对照模式双条件切换&lt;br&gt;② AI 分步支架按需撤除（支持独立迁移评估）&lt;br&gt;③ 操作行为日志自动埋点与结构化导出&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;verticalAlign=top;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="576" y="972" width="320" height="98" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_m4_l" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m4_head" target="m4_left">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m4_r" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m4_head" target="m4_right">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 5. 第二次实验模块 -->
+        <mxCell id="mod_5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#334155;strokeWidth=1.25;" vertex="1" parent="1">
+          <mxGeometry x="206" y="1116" width="708" height="236" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m4_m5" value="" style="endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="mod_4" target="mod_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m5_head" value="&lt;b&gt;第二次实验：整机原型综合评估工作坊（解决 Q3）&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="252" y="1130" width="616" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="m5_design" value="&lt;b&gt;先验分层随机组间对照（披露组 vs 全量对照组）+ 撤除支架同构迁移评估&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#334155&quot;&gt;单场 75–90 分钟完成整机搭建与短休后无支架同构变式迁移，检验整机负荷与图式内化效果&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="242" y="1180" width="636" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="m5_obj" value="客观：软件行为日志（用时/错误/求助）+ 迁移评分" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="242" y="1250" width="300" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="m5_sub" value="主观：Raw NASA-TLX 认知负荷 + SUS 可用性评价" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="578" y="1250" width="300" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="m5_out" value="&lt;b&gt;综合验证渐进式披露整机有效性，收敛并提炼面向儿童可视化硬件工具的设计准则&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="260" y="1308" width="600" height="32" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e_m5_1" value="" style="endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m5_head" target="m5_design">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m5_2a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m5_design" target="m5_obj">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m5_2b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m5_design" target="m5_sub">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m5_3a" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m5_obj" target="m5_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m5_3b" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="m5_sub" target="m5_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 6. 底部收口框 -->
+        <mxCell id="mod_6" value="&lt;b&gt;研究结论、核心贡献总结与未来展望&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#1e293b;strokeWidth=1.35;fontFamily=Microsoft YaHei;fontSize=14;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="330" y="1378" width="460" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_m5_m6" value="" style="endArrow=block;endFill=1;strokeColor=#1e293b;strokeWidth=1.35;" edge="1" parent="1" source="mod_5" target="mod_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
